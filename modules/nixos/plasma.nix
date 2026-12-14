@@ -8,7 +8,7 @@
   };
 
   # Windows-like system tools that live outside Home Manager
-  programs.partition-manager.enable = true;   # "Datenträgerverwaltung"
+  programs.partition-manager.enable = true;   # replaces Windows "Disk Management"
   programs.kdeconnect.enable = true;          # replaces Unified Remote, opens firewall ports
 
   # fonts close to Segoe UI + good fallbacks

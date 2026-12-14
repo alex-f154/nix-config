@@ -2,7 +2,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    # system tools (Task-Manager, Ereignisanzeige, Everything)
+    # system tools (Task Manager, Event Viewer, Everything)
     mission-center kdePackages.ksystemlog fsearch qpwgraph
     # files and text (Explorer is Dolphin, already in Plasma)
     kdePackages.kate kdePackages.ark filezilla

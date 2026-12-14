@@ -11,7 +11,7 @@
       open = true;                                 # open kernel modules, recommended for RTX 40xx
       modesetting.enable = true;                   # required for Wayland
       powerManagement.enable = true;               # clean suspend / resume
-      nvidiaSettings = true;                       # GUI "NVIDIA-Systemsteuerung"
+      nvidiaSettings = true;                       # GUI like the "NVIDIA Control Panel"
       package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
   };

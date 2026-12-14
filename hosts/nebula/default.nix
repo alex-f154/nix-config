@@ -15,5 +15,5 @@
   };
 
   # Monitors: iiyama 1440p 240 Hz (main) + MSI 1080x1920 portrait.
-  # Arrange them once in Systemeinstellungen > Anzeige; Plasma remembers it.
+  # Arrange them once in System Settings > Display; Plasma remembers it.
 }
