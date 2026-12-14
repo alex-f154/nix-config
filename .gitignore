@@ -1,0 +1,6 @@
+result
+result-*
+*.qcow2
+# never commit unencrypted secrets or private keys
+*.key
+keys.txt

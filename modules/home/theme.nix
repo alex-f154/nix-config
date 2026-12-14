@@ -1,0 +1,44 @@
+# LOOK layer: everything here may change while ricing, behaviour stays untouched
+{ config, lib, pkgs, ... }:
+let
+  cfg = config.my.theme;
+  # "#093824" -> "9,56,36" (format KDE uses in kdeglobals)
+  hexToRgb = hex:
+    lib.concatMapStringsSep "," (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 1 3 5 ];
+in
+{
+  options.my.theme = {
+    accent = lib.mkOption {
+      type = lib.types.strMatching "#[0-9a-fA-F]{6}";
+      default = "#093824";
+      description = "Accent color (hex) for buttons, selection and highlights.";
+    };
+    dark = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Dark color scheme.";
+    };
+  };
+
+  config = {
+    home.packages = [ pkgs.fluent-icon-theme ];   # Windows 11 style icons
+
+    programs.plasma.workspace = {
+      lookAndFeel = if cfg.dark then "org.kde.breezedark.desktop" else "org.kde.breeze.desktop";
+      colorScheme = if cfg.dark then "BreezeDark" else "BreezeLight";
+      iconTheme = if cfg.dark then "Fluent-dark" else "Fluent";
+      cursor.theme = "breeze_cursors";
+    };
+
+    # custom accent color instead of "from wallpaper"
+    programs.plasma.configFile.kdeglobals.General = {
+      AccentColor = hexToRgb cfg.accent;
+      LastUsedCustomAccentColor = hexToRgb cfg.accent;
+    };
+
+    programs.plasma.fonts.general = {
+      family = "Inter";        # closest free match to Segoe UI
+      pointSize = 10;
+    };
+  };
+}

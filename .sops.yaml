@@ -1,0 +1,11 @@
+# sops-nix rules: which age keys may decrypt which files.
+# Replace the placeholders with real age public keys (public keys are safe to commit).
+keys:
+  - &lexo age1REPLACE_WITH_YOUR_PERSONAL_AGE_PUBLIC_KEY   # same key as in the homelab
+  - &nebula age1REPLACE_WITH_NEBULA_HOST_KEY             # from nebula's SSH host key
+creation_rules:
+  - path_regex: secrets/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *lexo
+          - *nebula

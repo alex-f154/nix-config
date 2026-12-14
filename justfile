@@ -1,0 +1,35 @@
+# Usage: just <recipe>   (run inside ~/nixos-desktop)
+
+host := `hostname`   # current machine name
+
+# list recipes
+default:
+    @just --list
+
+# apply config to this machine
+switch:
+    sudo nixos-rebuild switch --flake .#{{host}}
+
+# apply on next boot only (safer for kernel / driver changes)
+boot:
+    sudo nixos-rebuild boot --flake .#{{host}}
+
+# build without activating
+build:
+    nixos-rebuild build --flake .#{{host}}
+
+# update all inputs ("Windows Update" for the whole system)
+update:
+    nix flake update
+
+# check that every host evaluates
+check:
+    nix flake check --no-build
+
+# edit secrets with sops
+secrets:
+    sops secrets/secrets.yaml
+
+# remove old generations older than 14 days
+clean:
+    sudo nix-collect-garbage --delete-older-than 14d

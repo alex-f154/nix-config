@@ -1,0 +1,42 @@
+{
+  description = "Lexo's NixOS desktop config (Windows 11 style KDE Plasma)";
+
+  inputs = {
+    # stable release; bump both branches together on the next release
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # declarative KDE Plasma settings (panel, shortcuts, theme)
+    plasma-manager.url = "github:nix-community/plasma-manager";
+    plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
+    plasma-manager.inputs.home-manager.follows = "home-manager";
+
+    # encrypted secrets, same tool as in the homelab
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    # hardware quirks for laptops (ThinkPad E15 later)
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+  };
+
+  outputs = { self, nixpkgs, ... }@inputs:
+    let
+      # build one machine: its host folder + all shared modules
+      mkHost = name: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/${name}
+          ./modules/nixos
+          inputs.home-manager.nixosModules.home-manager
+          inputs.sops-nix.nixosModules.sops
+          { networking.hostName = name; }  # hostname = folder name
+        ];
+      };
+    in {
+      nixosConfigurations = {
+        nebula    = mkHost "nebula";     # main PC (Ryzen 7 5700X, RTX 4070)
+        vm-nebula = mkHost "vm-nebula";  # Hyper-V test VM, same desktop, no NVIDIA
+      };
+    };
+}

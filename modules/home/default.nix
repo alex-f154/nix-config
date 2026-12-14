@@ -1,0 +1,11 @@
+# Shared user modules
+{
+  imports = [
+    ./theme.nix          # look: colors, icons, wallpaper (free to rice)
+    ./plasma-layout.nix  # behaviour: panel at the top, widgets (fixed)
+    ./shortcuts.nix      # Windows key shortcuts
+    ./audio.nix          # mic chain (replaces Voicemeeter)
+    ./apps.nix           # programs from the Windows inventory
+    ./shell.nix          # terminal basics
+  ];
+}
