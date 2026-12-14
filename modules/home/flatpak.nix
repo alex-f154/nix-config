@@ -8,6 +8,8 @@
     packages = [
       "org.vinegarhq.Sober"     # Roblox player (unofficial, runs the Android client)
       "org.vinegarhq.Vinegar"   # Roblox Studio via Wine
+      "com.rustdesk.RustDesk"   # remote desktop; nixpkgs build fails on 26.11, no binary cache
+      "net.lutris.Lutris"       # EA app and other launchers; not in the binary cache on 26.11
       { appId = "ai.storyteller.artcraft-launcher"; origin = "artcraft-oci"; }  # ArtCraft Launcher
     ];
     update.auto = { enable = true; onCalendar = "weekly"; };  # keep Flatpaks fresh

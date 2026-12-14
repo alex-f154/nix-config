@@ -16,7 +16,6 @@
     environment.systemPackages = with pkgs; [
       mangohud      # FPS overlay (Afterburner)
       heroic        # Epic + GOG
-      lutris        # EA app, other launchers
       pcsx2         # PS2 emulator
       chiaki-ng     # PS remote play
     ];

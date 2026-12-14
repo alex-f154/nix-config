@@ -7,7 +7,7 @@
     # files and text (Explorer is Dolphin, already in Plasma)
     kdePackages.kate kdePackages.ark filezilla
     # internet and communication
-    firefox microsoft-edge vesktop bitwarden-desktop nextcloud-client trayscale proton-vpn rustdesk
+    firefox microsoft-edge vesktop bitwarden-desktop nextcloud-client trayscale proton-vpn
     # office and notes
     obsidian onlyoffice-desktopeditors
     # media and creative (Photoshop, Premiere, Paint)
