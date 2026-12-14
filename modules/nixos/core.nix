@@ -7,9 +7,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages;            # default LTS kernel, best NVIDIA support
 
-  # German locale and keyboard (from the Windows inventory: de-DE, QWERTZ)
+  # English system language; keyboard stays QWERTZ because that is the physical layout
   time.timeZone = "Europe/Berlin";
-  i18n.defaultLocale = "de_DE.UTF-8";
+  i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "de";
   services.xserver.xkb.layout = "de";
   # Windows already keeps the hardware clock in UTC, so no localtime hack needed
