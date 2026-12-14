@@ -10,6 +10,7 @@
   # English system language; keyboard stays QWERTZ because that is the physical layout
   time.timeZone = "Europe/Berlin";
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings.LC_TIME = "en_GB.UTF-8";  # day before month, 24h clock, English names
   console.keyMap = "de";
   services.xserver.xkb.layout = "de";
   # Windows already keeps the hardware clock in UTC, so no localtime hack needed

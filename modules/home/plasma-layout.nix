@@ -14,7 +14,12 @@
         "org.kde.plasma.icontasks"      # icons-only taskbar
         "org.kde.plasma.panelspacer"    # push tray to the right
         "org.kde.plasma.systemtray"     # volume, network, clipboard, Tailscale
-        "org.kde.plasma.digitalclock"   # clock + date
+        {
+          digitalClock = {                       # clock + date, e.g. 23:35 / 14.12.2026
+            time.format = "24h";
+            date.format.custom = "dd.MM.yyyy";
+          };
+        }
         "org.kde.plasma.showdesktop"    # "peek" button in the corner
       ];
     }];
