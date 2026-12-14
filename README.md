@@ -12,7 +12,7 @@ hosts/
   nebula/                 # Main-PC: Ryzen 7 5700X, RTX 4070
   vm-nebula/              # Hyper-V-Test-VM, ohne NVIDIA
 modules/nixos/            # System: Basis, Plasma, Audio, NVIDIA, Gaming, Dienste
-modules/home/             # Benutzer: Theme (Optik), Layout + Kürzel (Bedienung), Apps
+modules/home/             # Benutzer: Theme (Optik), Layout + Kürzel (Bedienung), Apps, Flatpaks
 users/lexo/home.nix       # Einstieg Home Manager, Akzentfarbe
 secrets/                  # nur sops-verschlüsselte Dateien
 pkgs/                     # eigene Pakete (z. B. Themes aus dem KDE-Store)

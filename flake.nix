@@ -16,6 +16,9 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    # declarative Flatpaks (Sober, Vinegar, ArtCraft)
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
     # hardware quirks for laptops (ThinkPad E15 later)
     nixos-hardware.url = "github:NixOS/nixos-hardware";
   };

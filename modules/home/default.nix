@@ -6,6 +6,7 @@
     ./shortcuts.nix      # Windows key shortcuts
     ./audio.nix          # mic chain (replaces Voicemeeter)
     ./apps.nix           # programs from the Windows inventory
+    ./flatpak.nix        # apps only available as Flatpak
     ./shell.nix          # terminal basics
   ];
 }
