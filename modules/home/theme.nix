@@ -30,7 +30,18 @@ in
   };
 
   config = {
-    home.packages = [ pkgs.fluent-icon-theme ];   # Windows 11 style icons
+    # Windows 11 style icons, but Fluent also ships a Windows logo for every "start-here*"
+    # icon, which would show up as the start menu button. Replace those with the Plasma logo.
+    home.packages = [
+      (pkgs.fluent-icon-theme.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          plasmaLogo=${pkgs.kdePackages.breeze-icons}/share/icons/breeze-dark/places/64/start-here-kde-plasma.svg
+          find $out/share/icons -name 'start-here*.svg' | while read -r f; do
+            rm -f "$f" && cp "$plasmaLogo" "$f"   # rm first: some entries are symlinks
+          done
+        '';
+      }))
+    ];
 
     programs.plasma.workspace = {
       # no lookAndFeel: applying a global theme resets the desktop and wallpaper on login;

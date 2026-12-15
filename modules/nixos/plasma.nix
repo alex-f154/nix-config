@@ -16,6 +16,15 @@
       wayland.enable = true;   # login screen runs on Wayland too
     };
 
+    # Login screen (SDDM breeze theme) uses the same wallpaper as lexo's desktop.
+    # theme.conf.user is merged into the breeze theme folder and overrides its default background.
+    environment.systemPackages = [
+      (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+        [General]
+        background=${config.home-manager.users.lexo.my.theme.wallpaper}
+      '')
+    ];
+
     # Remove Plasma default apps that are not needed (add a package here to drop it)
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       elisa              # music player (Spotify / VLC instead)
