@@ -1,5 +1,5 @@
 # BEHAVIOUR layer: taskbar at the top (like StartAllBack before), Windows-like widgets
-{ lib, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 {
   programs.plasma = {
     enable = true;
@@ -11,7 +11,13 @@
       floating = false;       # true = "riced" floating panel
       screen = 0;             # main monitor only
       widgets = [
-        "org.kde.plasma.kickoff"        # start menu, opens with the Meta key
+        {
+          # start menu, opens with the Meta key; Plasma logo from Breeze by full path,
+          # because the Fluent icon theme replaces the normal icon with a Windows logo
+          name = "org.kde.plasma.kickoff";
+          config.General.icon =
+            "${pkgs.kdePackages.breeze-icons}/share/icons/breeze-dark/places/64/start-here-kde-plasma.svg";
+        }
         {
           # task manager like Windows "never combine": pinned apps = icon only,
           # open windows = icon + title
