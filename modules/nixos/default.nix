@@ -7,7 +7,6 @@
     ./nvidia.nix
     ./gaming.nix
     ./services.nix
-    ./teamviewer-fix.nix
     ./virtualisation.nix
     ./home-manager.nix
   ];

@@ -23,7 +23,6 @@
               "firefox"
               "spotify"
               "vesktop"                     # Discord
-              "com.teamviewer.TeamViewer"
               "steam"
               "termius-app"
               "code"                        # VS Code

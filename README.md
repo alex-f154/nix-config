@@ -28,7 +28,7 @@ Look and behaviour are separate: `modules/home/theme.nix` is free to rice,
 |---|---|---|
 | `my.nvidia.enable` | on | off |
 | `my.gaming.enable` | on | off |
-| `my.desktopServices.enable` (Sunshine, OpenRGB, TeamViewer) | on | off |
+| `my.desktopServices.enable` (Sunshine, OpenRGB) | on | off |
 | `my.theme.accent` (in `users/lexo/home.nix`) | `#093824` | same |
 
 ## First run

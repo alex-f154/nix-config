@@ -36,6 +36,8 @@
     yt-dlp
     fastfetch
     qbittorrent
+    # remote desktop client (connects to Sunshine on other machines)
+    moonlight-qt
     # AI coding agent (rice and edit this repo with Claude)
     claude-code
   ];
