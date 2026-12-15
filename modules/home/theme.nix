@@ -2,6 +2,10 @@
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.theme;
+  # "${...}" copies the image into its own store path and keeps it as a dependency.
+  # A bare path would point into the flake source, which may not exist on this machine
+  # (e.g. evaluated on the install USB) -> Plasma falls back to the default wallpaper.
+  wallpaper = "${cfg.wallpaper}";
   # "#093824" -> "9,56,36" (format KDE uses in kdeglobals)
   hexToRgb = hex:
     lib.concatMapStringsSep "," (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 1 3 5 ];
@@ -34,10 +38,10 @@ in
       colorScheme = if cfg.dark then "BreezeDark" else "BreezeLight";
       iconTheme = if cfg.dark then "Fluent-dark" else "Fluent";
       cursor.theme = "breeze_cursors";
-      wallpaper = cfg.wallpaper;                    # desktop background
+      wallpaper = wallpaper;                        # desktop background
     };
 
-    programs.plasma.kscreenlocker.appearance.wallpaper = cfg.wallpaper;  # same image on the lock screen
+    programs.plasma.kscreenlocker.appearance.wallpaper = wallpaper;  # same image on the lock screen
 
     # plasma-manager sets the wallpaper only once, and on a fresh install that run can
     # happen before plasmashell is ready. Re-apply it on every login once the shell is up.
@@ -47,7 +51,7 @@ in
           qdbus org.kde.plasmashell /PlasmaShell >/dev/null 2>&1 && break   # wait for the desktop
           sleep 1
         done
-        plasma-apply-wallpaperimage ${cfg.wallpaper}
+        plasma-apply-wallpaperimage ${wallpaper}
       '';
       runAlways = true;   # not only after config changes
       priority = 8;       # last: after the other plasma-manager scripts
