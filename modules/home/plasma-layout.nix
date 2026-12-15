@@ -30,6 +30,7 @@
               "obsidian"
               "org.vinegarhq.Sober"         # Roblox
               "com.obsproject.Studio"       # OBS
+              "virt-manager"                # Hyper-V Manager (only where installed)
             ]);
             groupingStrategy = 0;           # never group windows of one app
             maxStripes = 1;                 # one row

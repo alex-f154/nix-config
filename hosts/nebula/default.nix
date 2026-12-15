@@ -7,6 +7,7 @@
   my.gaming.enable = true;
   my.desktopServices.enable = true;
   my.autoLogin.enable = true;          # boot straight into the desktop
+  my.virtualisation.enable = true;     # virt-manager instead of Hyper-V
 
   # Windows data disk (D:, NTFS HDD), read/write via the kernel ntfs3 driver
   fileSystems."/mnt/data" = {
