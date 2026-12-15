@@ -2,6 +2,7 @@
 {
   imports = [
     ./core.nix
+    ./avatar.nix         # profile picture for lexo
     ./plasma.nix
     ./audio.nix
     ./nvidia.nix
