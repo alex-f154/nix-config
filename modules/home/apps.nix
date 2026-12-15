@@ -41,4 +41,8 @@
     # AI coding agent (rice and edit this repo with Claude)
     claude-code
   ];
+
+  # second Claude Code account: own config dir, so its login stays separate
+  # first start: run "claude-work" and use /login once
+  programs.bash.shellAliases.claude-work = "CLAUDE_CONFIG_DIR=$HOME/.claude-work claude";
 }
