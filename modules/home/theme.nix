@@ -13,6 +13,11 @@ in
       default = "#093824";
       description = "Accent color (hex) for buttons, selection and highlights.";
     };
+    wallpaper = lib.mkOption {
+      type = lib.types.path;
+      default = ../../assets/wallpapers/madeira-02.jpg;
+      description = "Wallpaper for desktop and lock screen.";
+    };
     dark = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -28,7 +33,10 @@ in
       colorScheme = if cfg.dark then "BreezeDark" else "BreezeLight";
       iconTheme = if cfg.dark then "Fluent-dark" else "Fluent";
       cursor.theme = "breeze_cursors";
+      wallpaper = cfg.wallpaper;                    # desktop background
     };
+
+    programs.plasma.kscreenlocker.appearance.wallpaper = cfg.wallpaper;  # same image on the lock screen
 
     # custom accent color instead of "from wallpaper"
     programs.plasma.configFile.kdeglobals.General = {
