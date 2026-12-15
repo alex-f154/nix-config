@@ -1,6 +1,32 @@
 # Terminal basics
 {
-  programs.bash.enable = true;
+  programs.bash = {
+    enable = true;
+    initExtra = "fastfetch";   # system info in every new interactive terminal
+  };
+
+  # short fastfetch: small NixOS logo + only the essentials
+  programs.fastfetch = {
+    enable = true;
+    settings = {
+      logo = {
+        source = "nixos_small";   # built-in small logo; "nixos" = full size
+        padding.right = 2;
+      };
+      display.separator = "  ";
+      modules = [
+        "title"     # user@host
+        "os"
+        "kernel"
+        "uptime"
+        "de"        # Plasma version
+        "cpu"
+        "gpu"
+        "memory"
+        "disk"
+      ];
+    };
+  };
   programs.git = {
     enable = true;
     settings.user = {
