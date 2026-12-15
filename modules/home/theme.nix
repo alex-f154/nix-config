@@ -39,6 +39,20 @@ in
 
     programs.plasma.kscreenlocker.appearance.wallpaper = cfg.wallpaper;  # same image on the lock screen
 
+    # plasma-manager sets the wallpaper only once, and on a fresh install that run can
+    # happen before plasmashell is ready. Re-apply it on every login once the shell is up.
+    programs.plasma.startup.startupScript."wallpaper_every_login" = {
+      text = ''
+        for i in $(seq 60); do
+          qdbus org.kde.plasmashell /PlasmaShell >/dev/null 2>&1 && break   # wait for the desktop
+          sleep 1
+        done
+        plasma-apply-wallpaperimage ${cfg.wallpaper}
+      '';
+      runAlways = true;   # not only after config changes
+      priority = 8;       # last: after the other plasma-manager scripts
+    };
+
     # custom accent color instead of "from wallpaper"
     programs.plasma.configFile.kdeglobals.General = {
       AccentColor = hexToRgb cfg.accent;

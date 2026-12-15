@@ -16,7 +16,7 @@
   boot.kernelParams = [ "acpi_backlight=native" ];  # brightness keys via thinkpad_acpi (same as E15 Intel)
 
   my.nvidia.enable = false;          # AMD iGPU only
-  my.gaming.enable = false;          # flip to true if Steam is wanted on the laptop
+  my.gaming.enable = true;           # Steam, Heroic, GameMode on the laptop too
   my.desktopServices.enable = false; # no Sunshine/OpenRGB on the laptop
   my.autoLogin.enable = false;       # laptop can be stolen: login screen stays
 
