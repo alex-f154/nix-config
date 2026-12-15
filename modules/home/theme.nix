@@ -31,13 +31,13 @@ in
 
   config = {
     # Windows 11 style icons, but Fluent also ships a Windows logo for every "start-here*"
-    # icon, which would show up as the start menu button. Replace those with the Plasma logo.
+    # icon, which would show up as the start menu button. Replace those with the NixOS logo.
     home.packages = [
       (pkgs.fluent-icon-theme.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
-          plasmaLogo=${pkgs.kdePackages.breeze-icons}/share/icons/breeze-dark/places/64/start-here-kde-plasma.svg
+          startLogo=${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg
           find $out/share/icons -name 'start-here*.svg' | while read -r f; do
-            rm -f "$f" && cp "$plasmaLogo" "$f"   # rm first: some entries are symlinks
+            rm -f "$f" && cp "$startLogo" "$f"   # rm first: some entries are symlinks
           done
         '';
       }))
