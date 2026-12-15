@@ -32,11 +32,12 @@ in
   config = {
     # Windows 11 style icons, but Fluent also ships a Windows logo for every "start-here*"
     # icon, which would show up as the start menu button. Replace those with the NixOS logo.
+    # Fluent's own "nix-snowflake" has a round background; swap it for the bare snowflake too.
     home.packages = [
       (pkgs.fluent-icon-theme.overrideAttrs (old: {
         postInstall = (old.postInstall or "") + ''
           startLogo=${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg
-          find $out/share/icons -name 'start-here*.svg' | while read -r f; do
+          find $out/share/icons \( -name 'start-here*.svg' -o -name 'nix-snowflake*.svg' \) | while read -r f; do
             rm -f "$f" && cp "$startLogo" "$f"   # rm first: some entries are symlinks
           done
         '';
