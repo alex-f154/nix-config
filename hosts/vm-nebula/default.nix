@@ -7,5 +7,6 @@
   my.nvidia.enable = false;
   my.gaming.enable = false;
   my.desktopServices.enable = false;
+  my.autoLogin.enable = true;          # boot straight into the desktop
   services.openssh.enable = true;
 }

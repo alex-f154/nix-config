@@ -6,6 +6,7 @@
   my.nvidia.enable = true;
   my.gaming.enable = true;
   my.desktopServices.enable = true;
+  my.autoLogin.enable = true;          # boot straight into the desktop
 
   # Windows data disk (D:, NTFS HDD), read/write via the kernel ntfs3 driver
   fileSystems."/mnt/data" = {
