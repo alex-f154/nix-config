@@ -11,7 +11,30 @@
       screen = 0;             # main monitor only
       widgets = [
         "org.kde.plasma.kickoff"        # start menu, opens with the Meta key
-        "org.kde.plasma.icontasks"      # icons-only taskbar
+        {
+          # task manager like Windows "never combine": pinned apps = icon only,
+          # open windows = icon + title
+          name = "org.kde.plasma.taskmanager";
+          config.General = {
+            launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") [
+              "systemsettings"              # Control Panel
+              "org.kde.dolphin"             # Explorer
+              "kitty"                       # terminal (PowerShell)
+              "firefox"
+              "spotify"
+              "vesktop"                     # Discord
+              "com.teamviewer.TeamViewer"
+              "steam"
+              "termius-app"
+              "code"                        # VS Code
+              "obsidian"
+              "org.vinegarhq.Sober"         # Roblox
+              "com.obsproject.Studio"       # OBS
+            ]);
+            groupingStrategy = 0;           # never group windows of one app
+            maxStripes = 1;                 # one row
+          };
+        }
         "org.kde.plasma.panelspacer"    # push tray to the right
         "org.kde.plasma.systemtray"     # volume, network, clipboard, Tailscale
         {

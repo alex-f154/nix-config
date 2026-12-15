@@ -8,5 +8,7 @@
     ./apps.nix           # programs from the Windows inventory
     ./flatpak.nix        # apps only available as Flatpak
     ./shell.nix          # terminal basics
+    ./power.nix          # sleep, screen, power button
+    ./dolphin.nix        # file manager like Explorer
   ];
 }
