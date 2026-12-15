@@ -7,7 +7,7 @@
 
     panels = [{
       location = "top";       # taskbar at the top
-      height = 44;
+      height = 36;            # panel height in px; smaller = narrower, smaller task icons
       floating = false;       # true = "riced" floating panel
       screen = 0;             # main monitor only
       widgets = [
