@@ -1,0 +1,53 @@
+# Apps that start automatically at login, declared as XDG autostart entries.
+# Every app is on by default; a host turns off what it does not need
+# (e.g. hosts/solar/default.nix sets home-manager.users.lexo.my.autostart.spotify = false).
+{ config, lib, pkgs, ... }:
+let
+  cfg = config.my.autostart;
+
+  # builds ~/.config/autostart/<file>.desktop; file = name without ".desktop"
+  autostart = file: label: exec: {
+    "autostart/${file}.desktop" = {
+      force = true;   # overwrite the file an app wrote when its own "start on login" toggle was used
+      text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=${label}
+        Exec=${exec}
+        Terminal=false
+        X-GNOME-Autostart-enabled=true
+      '';
+    };
+  };
+in
+{
+  options.my.autostart = {
+    bitwarden = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start Bitwarden in the tray at login.";   # password manager
+    };
+    vesktop = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start Vesktop (Discord) in the tray at login.";
+    };
+    spotify = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start Spotify at login.";
+    };
+    trayscale = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start Trayscale (Tailscale GUI) in the tray at login.";
+    };
+  };
+
+  config.xdg.configFile = lib.mkMerge [
+    (lib.mkIf cfg.bitwarden (autostart "bitwarden" "Bitwarden" "${pkgs.bitwarden-desktop}/bin/bitwarden --autostart"))
+    (lib.mkIf cfg.vesktop (autostart "vesktop" "Vesktop" "${pkgs.vesktop}/bin/vesktop --start-minimized"))
+    (lib.mkIf cfg.spotify (autostart "spotify" "Spotify" "${pkgs.spotify}/bin/spotify"))
+    (lib.mkIf cfg.trayscale (autostart "trayscale" "Trayscale" "${pkgs.trayscale}/bin/trayscale --hide-window"))
+  ];
+}

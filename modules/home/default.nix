@@ -10,5 +10,7 @@
     ./shell.nix          # terminal basics
     ./power.nix          # sleep, screen, power button
     ./dolphin.nix        # file manager like Explorer
+    ./autostart.nix      # apps that start at login
+    ./window-rules.nix   # windows reopen at the position they were closed
   ];
 }
