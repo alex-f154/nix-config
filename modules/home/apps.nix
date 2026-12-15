@@ -40,6 +40,8 @@
     moonlight-qt
     # AI coding agent (rice and edit this repo with Claude)
     claude-code
+    # Claude Desktop app (chat, Cowork, Claude Code GUI); own package from the official .deb
+    (callPackage ../../pkgs/claude-desktop.nix { })
   ];
 
   # second Claude Code account: own config dir, so its login stays separate
