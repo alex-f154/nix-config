@@ -20,4 +20,4 @@ Goal: KDE Plasma that looks "riced" but works like Windows 11.
 - `just switch` – apply on this machine
 - `just update` – update flake inputs
 
-Hosts: `nebula` (main PC, RTX 4070), `vm-nebula` (Hyper-V test VM).
+Hosts: `nebula` (main PC, RTX 4070), `vm-nebula` (Hyper-V test VM), `solar` (ThinkPad E15 Gen 3 AMD, dual boot).

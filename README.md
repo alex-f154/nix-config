@@ -12,6 +12,7 @@ docs/                     # step-by-step guides
 hosts/
   nebula/                 # main PC: Ryzen 7 5700X, RTX 4070
   vm-nebula/              # Hyper-V test VM, no NVIDIA
+  solar/                  # ThinkPad E15 Gen 3 AMD, dual boot with Windows
 modules/nixos/            # system: base, Plasma, audio, NVIDIA, gaming, services
 modules/home/             # user: theme (look), layout + shortcuts (behaviour), apps, Flatpaks
 users/lexo/home.nix       # Home Manager entry, accent color

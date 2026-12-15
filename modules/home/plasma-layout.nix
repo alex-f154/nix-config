@@ -1,4 +1,5 @@
 # BEHAVIOUR layer: taskbar at the top (like StartAllBack before), Windows-like widgets
+{ lib, osConfig, ... }:
 {
   programs.plasma = {
     enable = true;
@@ -16,21 +17,22 @@
           # open windows = icon + title
           name = "org.kde.plasma.taskmanager";
           config.General = {
-            launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") [
+            launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") ([
               "systemsettings"              # Control Panel
               "org.kde.dolphin"             # Explorer
               "kitty"                       # terminal (PowerShell)
               "firefox"
               "spotify"
               "vesktop"                     # Discord
-              "steam"
               "termius-app"
               "code"                        # VS Code
-              "obsidian"
               "org.vinegarhq.Sober"         # Roblox
               "com.obsproject.Studio"       # OBS
-              "virt-manager"                # Hyper-V Manager (only where installed)
-            ]);
+            ]
+            # pin only what this machine has installed
+            ++ lib.optional osConfig.my.gaming.enable "steam"
+            ++ lib.optional osConfig.my.virtualisation.enable "virt-manager"   # Hyper-V Manager
+            ));
             groupingStrategy = 0;           # never group windows of one app
             maxStripes = 1;                 # one row
           };

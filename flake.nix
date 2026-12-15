@@ -40,6 +40,7 @@
       nixosConfigurations = {
         nebula    = mkHost "nebula";     # main PC (Ryzen 7 5700X, RTX 4070)
         vm-nebula = mkHost "vm-nebula";  # Hyper-V test VM, same desktop, no NVIDIA
+        solar     = mkHost "solar";      # ThinkPad E15 Gen 3 AMD, dual boot with Windows
       };
     };
 }
