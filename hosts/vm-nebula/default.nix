@@ -7,4 +7,5 @@
   my.nvidia.enable = false;
   my.gaming.enable = false;
   my.desktopServices.enable = false;
+  services.openssh.enable = true;
 }
