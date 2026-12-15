@@ -33,3 +33,8 @@ secrets:
 # remove old generations older than 14 days
 clean:
     sudo nix-collect-garbage --delete-older-than 14d
+
+# reboot once into Windows (next boot only, then NixOS is default again); works over SSH
+reboot-windows:
+    sudo efibootmgr --bootnext $(efibootmgr | grep -i "Windows Boot Manager" | head -1 | sed 's/^Boot\([0-9A-F]*\).*/\1/')
+    sudo systemctl reboot

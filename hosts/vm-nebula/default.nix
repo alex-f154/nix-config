@@ -8,5 +8,6 @@
   my.gaming.enable = false;
   my.desktopServices.enable = false;
   my.autoLogin.enable = true;          # boot straight into the desktop
+  services.teamviewer.enable = true;   # test unattended access on Wayland before nebula
   services.openssh.enable = true;
 }

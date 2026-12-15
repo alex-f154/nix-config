@@ -30,7 +30,7 @@
   nixpkgs.config.allowUnfree = true;                   # NVIDIA, Steam, Spotify, ...
 
   # tools needed on every machine before Home Manager runs
-  environment.systemPackages = with pkgs; [ git just micro sops age ];
+  environment.systemPackages = with pkgs; [ git just micro sops age efibootmgr ];  # efibootmgr: one-time boot into Windows
   environment.variables.EDITOR = "micro";
 
   system.stateVersion = "26.11";  # never change after install
