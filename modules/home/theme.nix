@@ -29,7 +29,8 @@ in
     home.packages = [ pkgs.fluent-icon-theme ];   # Windows 11 style icons
 
     programs.plasma.workspace = {
-      lookAndFeel = if cfg.dark then "org.kde.breezedark.desktop" else "org.kde.breeze.desktop";
+      # no lookAndFeel: applying a global theme resets the desktop and wallpaper on login;
+      # color scheme, icons and cursor below give the same result without that side effect
       colorScheme = if cfg.dark then "BreezeDark" else "BreezeLight";
       iconTheme = if cfg.dark then "Fluent-dark" else "Fluent";
       cursor.theme = "breeze_cursors";
