@@ -10,6 +10,11 @@ default:
 switch:
     sudo nixos-rebuild switch --flake .#{{host}}
 
+# get the latest config from GitHub and apply it (pull fails -> nothing is applied)
+sync:
+    git pull --rebase --autostash   # local uncommitted edits are put aside and re-applied
+    just switch
+
 # apply on next boot only (safer for kernel / driver changes)
 boot:
     sudo nixos-rebuild boot --flake .#{{host}}

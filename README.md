@@ -6,7 +6,7 @@ NixOS desktop config for all my machines: KDE Plasma 6 in Windows 11 style, Flak
 
 ```
 flake.nix                 # inputs + one entry per machine
-justfile                  # just switch / update / check
+justfile                  # just switch / sync / update / check
 .sops.yaml                # who may decrypt which secrets (public keys only)
 docs/                     # step-by-step guides
 hosts/
