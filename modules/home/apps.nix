@@ -3,18 +3,38 @@
 {
   home.packages = with pkgs; [
     # system tools (Task Manager, Event Viewer, Everything)
-    mission-center kdePackages.ksystemlog fsearch qpwgraph
+    mission-center
+    kdePackages.ksystemlog
+    fsearch
+    qpwgraph
     # files and text (Explorer is Dolphin, already in Plasma)
-    kdePackages.kate kdePackages.ark filezilla
+    kdePackages.kate
+    kdePackages.ark
+    filezilla
     # internet and communication
-    firefox microsoft-edge vesktop bitwarden-desktop nextcloud-client trayscale proton-vpn
+    firefox
+    vesktop #discord
+    bitwarden-desktop
+    nextcloud-client
+    trayscale
+    proton-vpn
     # office and notes
-    obsidian onlyoffice-desktopeditors
-    # media and creative (Photoshop, Premiere, Paint)
-    krita gimp kdePackages.kdenlive kdePackages.kolourpaint blender obs-studio handbrake vlc spotify
+    obsidian
+    # media and creative 
+    obs-studio
+    handbrake
+    vlc
+    spotify
     # devices and streaming
-    streamcontroller uxplay rpi-imager
+    streamcontroller #streamdeck
+    uxplay #airplay
+    rpi-imager
     # dev and CLI tools
-    vscode termius git nodejs deno yt-dlp ffmpeg fastfetch qbittorrent
+    vscode
+    termius
+    git
+    yt-dlp
+    fastfetch
+    qbittorrent
   ];
 }
