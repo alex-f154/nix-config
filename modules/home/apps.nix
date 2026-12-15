@@ -36,5 +36,7 @@
     yt-dlp
     fastfetch
     qbittorrent
+    # AI coding agent (rice and edit this repo with Claude)
+    claude-code
   ];
 }
