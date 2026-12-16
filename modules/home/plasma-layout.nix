@@ -1,5 +1,31 @@
 # BEHAVIOUR layer: taskbar at the top (like StartAllBack before), Windows-like widgets
 { lib, pkgs, osConfig, ... }:
+let
+  # one KZones zone: x/y = top-left corner, width/height = size, all in percent of the screen
+  zone = x: y: width: height: { inherit x y width height; };
+
+  # KZones snap layouts; Meta+Num+1..9 activate them in this order.
+  # The first two are KZones' defaults, written out here because setting layoutsJson replaces them.
+  kzonesLayouts = [
+    {                                        # 1: left quarter, centre half, right quarter
+      name = "Priority Grid";
+      padding = 0;
+      zones = [ (zone 0 0 25 100) (zone 25 0 50 100) (zone 75 0 25 100) ];
+    }
+    {                                        # 2: 2x2 grid
+      name = "Quadrant Grid";
+      zones = [ (zone 0 0 50 50) (zone 0 50 50 50) (zone 50 50 50 50) (zone 50 0 50 50) ];
+    }
+    {                                        # 3: left two thirds, right third
+      name = "Two Thirds";
+      zones = [ (zone 0 0 66 100) (zone 66 0 34 100) ];
+    }
+    {                                        # 4: left half, right half
+      name = "Halves";
+      zones = [ (zone 0 0 50 100) (zone 50 0 50 100) ];
+    }
+  ];
+in
 {
   programs.plasma = {
     enable = true;
@@ -69,6 +95,8 @@
 
     # KZones: FancyZones-like snapping. Drag a window to the top edge to pick a layout.
     configFile.kwinrc.Plugins.kzonesEnabled = true;      # turn the script on
+    configFile.kwinrc."Script-kzones".layoutsJson = builtins.toJSON kzonesLayouts;   # snap layouts, see the let block above
+    configFile.kwinrc."Script-kzones".zoneOverlayShowWhen = 1;   # 0 = while moving, 1 = only on the toggle shortcut
     # Spotify and Vesktop are not tiled: they keep their fixed spot from my.fixedWindows (comma-separated classes)
     configFile.kwinrc."Script-krohnkite".ignoreClass = "spotify,vesktop";
 
