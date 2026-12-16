@@ -30,7 +30,7 @@ in
     vesktop = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Start Vesktop (Discord) in the tray at login.";
+      description = "Start Vesktop (Discord) with its window open at login.";
     };
     spotify = lib.mkOption {
       type = lib.types.bool;
@@ -46,7 +46,7 @@ in
 
   config.xdg.configFile = lib.mkMerge [
     (lib.mkIf cfg.bitwarden (autostart "bitwarden" "Bitwarden" "${pkgs.bitwarden-desktop}/bin/bitwarden --autostart"))
-    (lib.mkIf cfg.vesktop (autostart "vesktop" "Vesktop" "${pkgs.vesktop}/bin/vesktop --start-minimized"))
+    (lib.mkIf cfg.vesktop (autostart "vesktop" "Vesktop" "${pkgs.vesktop}/bin/vesktop"))   # window opens directly, no --start-minimized
     (lib.mkIf cfg.spotify (autostart "spotify" "Spotify" "${pkgs.spotify}/bin/spotify"))
     (lib.mkIf cfg.trayscale (autostart "trayscale" "Trayscale" "${pkgs.trayscale}/bin/trayscale --hide-window"))
   ];

@@ -16,8 +16,13 @@
     options = [ "nofail" "uid=1000" "gid=100" "windows_names" ];  # no boot failure if missing
   };
 
-  # Monitors: iiyama 1440p 240 Hz (main) + MSI 1080x1920 portrait.
+  # Monitors: iiyama 1440p 240 Hz (main, DP-3) + MSI 1080x1920 portrait (DP-2, left of the main).
   # Arrange them once in System Settings > Display; Plasma remembers it.
+  # The fixed spots below assume this layout: portrait monitor at 0,0, split into halves.
+  home-manager.users.lexo.my.fixedWindows = {
+    Spotify = { wmclass = "(?i)spotify"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor
+    Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
+  };
 
   # Friendly names for audio devices (shown in the Plasma volume applet).
   # Matched by PipeWire node name / card name, so they only apply on this PC.

@@ -1,13 +1,18 @@
-# BEHAVIOUR layer: windows open again where they were closed (position only).
-# One KWin window rule per app with the policy "Remember": KWin saves the position
-# when the window closes and applies it on the next start, also after a reboot.
+# BEHAVIOUR layer: window positions.
+# 1) Most apps: "Remember" policy. KWin saves the position when the window closes and applies
+#    it on the next start, also after a reboot.
+# 2) my.fixedWindows: apps that always open at one fixed spot (policy "Apply initially").
+#    KWin places them when the window opens; afterwards they can be moved freely.
 #
 # kwinrulesrc is NOT written by plasma-manager: that would replace the whole file on every
 # switch and wipe the positions KWin saved. Instead an activation script sets only the rule
 # keys with kwriteconfig6, so the "position=" lines KWin writes survive a rebuild.
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
-  # app name -> window class as regex; (?i) ignores case, because e.g. Spotify reports "Spotify"
+  cfg = config.my.fixedWindows;
+
+  # app name -> window class as regex; (?i) ignores case
+  # (Spotify is not here: it has a fixed spot in my.fixedWindows instead)
   apps = {
     "Firefox"              = "(?i)firefox";
     "kitty"                = "(?i)kitty";
@@ -15,7 +20,6 @@ let
     "Kate"                 = "(?i)kate$";
     "Ark"                  = "(?i)(^|\\.)ark$";
     "System Settings"      = "(?i)systemsettings";
-    "Spotify"              = "(?i)spotify";
     "Termius"              = "(?i)termius";
     "VS Code"              = "(?i)^code(-oss)?$";
     "OBS Studio"           = "(?i)^obs$|obsproject";
@@ -42,14 +46,62 @@ let
   # stable group id per app, e.g. "remember-dolphin": KWin keeps the saved position in this group,
   # so the id must not depend on the app's position in the list
   idOf = name: "remember-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
-  ids = map idOf names;
+
+  fixedNames = builtins.attrNames cfg;   # sorted as well
+  fixedIdOf = name: "fixed-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
+
+  ids = map idOf names ++ map fixedIdOf fixedNames;
 
   kwrite = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kwinrulesrc";
-  # sets one key of one rule group; "position" is never touched
+  # sets one key of one rule group; keys that are not set here (e.g. "position" of a remember rule) are never touched
   setKey = group: key: value: "${kwrite} --group '${group}' --key '${key}' '${value}'";
+
+  fixedRule = name:
+    let
+      w = cfg.${name};
+      id = fixedIdOf name;
+    in lib.concatStringsSep "\n" [
+      (setKey id "Description" "Fixed position: ${name}")
+      (setKey id "types" "1")                # 1 = normal windows only
+      (setKey id "wmclass" w.wmclass)
+      (setKey id "wmclassmatch" "3")         # 3 = match the class with a regular expression
+      (setKey id "position" "${toString w.x},${toString w.y}")
+      (setKey id "positionrule" "3")         # 3 = Apply initially: placed when the window opens, free to move afterwards
+      (setKey id "size" "${toString w.width},${toString w.height}")
+      (setKey id "sizerule" "3")             # 3 = Apply initially, same as the position
+    ];
 in
 {
-  home.activation.kwinRememberRules = lib.hm.dag.entryAfter [ "writeBoundary" ] (
+  options.my.fixedWindows = lib.mkOption {
+    default = { };
+    description = "Apps that always open at one fixed spot. Name -> geometry in the global screen layout (px).";
+    type = lib.types.attrsOf (lib.types.submodule {
+      options = {
+        wmclass = lib.mkOption {
+          type = lib.types.str;
+          description = "Window class as regex, e.g. \"(?i)spotify\".";
+        };
+        x = lib.mkOption {
+          type = lib.types.int;
+          description = "Left edge in the global layout (see System Settings > Display).";
+        };
+        y = lib.mkOption {
+          type = lib.types.int;
+          description = "Top edge in the global layout.";
+        };
+        width = lib.mkOption {
+          type = lib.types.int;
+          description = "Width in px.";
+        };
+        height = lib.mkOption {
+          type = lib.types.int;
+          description = "Height in px.";
+        };
+      };
+    });
+  };
+
+  config.home.activation.kwinRememberRules = lib.hm.dag.entryAfter [ "writeBoundary" ] (
     lib.concatMapStringsSep "\n" (name:
       let id = idOf name; in lib.concatStringsSep "\n" [
         (setKey id "Description" "Remember position: ${name}")
@@ -58,7 +110,8 @@ in
         (setKey id "wmclassmatch" "3")         # 3 = match the class with a regular expression
         (setKey id "positionrule" "4")         # 4 = Remember: saved on close, applied on the next start
       ]) names
-    + "\n" + setKey "General" "count" (toString (builtins.length names))
+    + "\n" + lib.concatMapStringsSep "\n" fixedRule fixedNames
+    + "\n" + setKey "General" "count" (toString (builtins.length ids))
     + "\n" + setKey "General" "rules" (lib.concatStringsSep "," ids)
   );
 }
