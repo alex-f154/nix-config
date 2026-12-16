@@ -19,5 +19,17 @@
       }];
       "wireplumber.profiles".main."custom.sticky-default-sink" = "required";  # load it in the default profile
     };
+
+    # Keep Sunshine's streaming sinks out of the automatic output choice.
+    wireplumber.extraScripts."custom/ignore-sunshine-sinks.lua" =
+      builtins.readFile ./ignore-sunshine-sinks.lua;  # drops sink-sunshine-* from the candidates
+    wireplumber.extraConfig."53-ignore-sunshine-sinks" = {
+      "wireplumber.components" = [{                 # register the script as a component
+        name = "custom/ignore-sunshine-sinks.lua";
+        type = "script/lua";
+        provides = "custom.ignore-sunshine-sinks";
+      }];
+      "wireplumber.profiles".main."custom.ignore-sunshine-sinks" = "required";  # load it in the default profile
+    };
   };
 }

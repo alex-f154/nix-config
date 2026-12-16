@@ -50,6 +50,11 @@ local function pin_current_sink ()
     return
   end
 
+  -- Sunshine's streaming sinks are never pinned (see ignore-sunshine-sinks.lua)
+  if current:find ("^sink%-sunshine%-") then
+    return
+  end
+
   log:info ("pinning default sink to " .. current)
   metadata:set (0, KEY_CONFIGURED, "Spa:String:JSON",
       Json.Object { ["name"] = current }:to_string ())
