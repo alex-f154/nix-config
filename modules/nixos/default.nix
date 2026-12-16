@@ -10,6 +10,7 @@
     ./nvidia.nix
     ./gaming.nix
     ./services.nix
+    ./dictation.nix      # ydotool daemon for the Meta+H voice dictation
     ./virtualisation.nix
     ./home-manager.nix
   ];

@@ -4,6 +4,7 @@
     ./theme.nix          # look: colors, icons, wallpaper (free to rice)
     ./plasma-layout.nix  # behaviour: panel at the top, widgets (fixed)
     ./shortcuts.nix      # Windows key shortcuts
+    ./dictation.nix      # Meta+H voice dictation (offline Whisper)
     ./audio.nix          # mic chain (replaces Voicemeeter)
     ./apps.nix           # programs from the Windows inventory
     ./flatpak.nix        # apps only available as Flatpak
