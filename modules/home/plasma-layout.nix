@@ -55,9 +55,28 @@
       ];
     }];
 
+    # Edge barrier: the pointer must be pushed hard to cross into another monitor (default 100).
+    # 0 disables it, so the mouse moves over monitor edges like on Windows.
+    kwin.edgeBarrier = 0;
+
     kwin.titlebarButtons = {
       left = [ ];
       right = [ "minimize" "maximize" "close" ];   # Windows button order
     };
+
+    # Krohnkite (auto-tiling) is off: it tiles every window, which fights with snapping.
+    configFile.kwinrc.Plugins.krohnkiteEnabled = false;  # script stays installed, not running
+
+    # KZones: FancyZones-like snapping. Drag a window to the top edge to pick a layout.
+    configFile.kwinrc.Plugins.kzonesEnabled = true;      # turn the script on
+    # Spotify and Vesktop are not tiled: they keep their fixed spot from my.fixedWindows (comma-separated classes)
+    configFile.kwinrc."Script-krohnkite".ignoreClass = "spotify,vesktop";
+
+    # Hide "Switch user" in the Plasma menu and on the lock screen. Visitors log in
+    # after lexo logs out (login screen), so no session is switched while lexo is running.
+    configFile.kdeglobals."KDE Action Restrictions"."action/switch_user" = false;
   };
+
+  # the scripts themselves; KWin finds them in the user profile
+  home.packages = [ pkgs.kdePackages.krohnkite pkgs.kdePackages.kzones ];
 }
