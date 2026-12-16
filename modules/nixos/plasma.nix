@@ -29,7 +29,6 @@
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       elisa              # music player (Spotify / VLC instead)
       khelpcenter        # offline help
-      krdp               # RDP server
       discover           # app store; apps come from this repo
       qrca               # QR code scanner
       plasma-keyboard    # on-screen touch keyboard
