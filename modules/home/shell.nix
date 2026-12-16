@@ -1,8 +1,16 @@
 # Terminal basics
+{ pkgs, ... }:
 {
   programs.bash = {
     enable = true;
-    initExtra = "fastfetch";   # system info in every new interactive terminal
+    # ble.sh must be sourced at the top of .bashrc (--noattach), attached at the very end
+    bashrcExtra = ''
+      source -- ${pkgs.blesh}/share/blesh/ble.sh --noattach   # fish-style inline autosuggestions for bash
+    '';
+    initExtra = ''
+      fastfetch                  # system info in every new interactive terminal
+      [[ ''${BLE_VERSION-} ]] && ble-attach   # activate ble.sh (grey history suggestions while typing)
+    '';
   };
 
   # short fastfetch: small NixOS logo + only the essentials
@@ -52,12 +60,30 @@
       tab_bar_style = "powerline";          # tabs like Windows Terminal
       confirm_os_window_close = 0;          # close without asking
       enable_audio_bell = false;
+      # only the Splits layout: panes snap side by side or stacked, like Termius
+      # equalize_on_window_close: remaining panes share the space again after a close
+      enabled_layouts = "splits:split_axis=horizontal;equalize_on_window_close=true";
     };
     keybindings = {
       "ctrl+t" = "new_tab";                 # Windows Terminal style
       "ctrl+w" = "close_tab";
       "ctrl+c" = "copy_or_interrupt";       # copy if text is selected, else Ctrl+C
-      "ctrl+v" = "paste_from_clipboard";
+      # "ctrl+v" = "paste_from_clipboard";  # disabled: kitty ate Ctrl+V, so Claude Code never got image pastes
+      # splits (Windows Terminal style: Alt+Shift+minus / Alt+Shift+plus)
+      "alt+shift+minus" = "launch --location=hsplit --cwd=current";  # new pane below
+      "alt+shift+0"     = "launch --location=vsplit --cwd=current";  # new pane to the right (German layout: = is Shift+0)
+      "ctrl+shift+w"    = "close_window";   # close only the active pane
+      # move focus between panes (Ctrl+Shift+arrows, bash word jump stays on Ctrl+Left/Right)
+      "ctrl+shift+left"  = "neighboring_window left";
+      "ctrl+shift+right" = "neighboring_window right";
+      "ctrl+shift+up"    = "neighboring_window up";
+      "ctrl+shift+down"  = "neighboring_window down";
+      # move the active pane around (Alt+Shift+arrows)
+      "alt+shift+left"   = "move_window left";
+      "alt+shift+right"  = "move_window right";
+      "alt+shift+up"     = "move_window up";
+      "alt+shift+down"   = "move_window down";
+      "ctrl+shift+e"     = "layout_action equalize";  # split sizes evenly again
     };
   };
 
