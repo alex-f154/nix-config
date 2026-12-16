@@ -11,6 +11,9 @@
     };
 
     services.desktopManager.plasma6.enable = true;
+    # KWin draws the mouse pointer in software: avoids a small stutter when the pointer
+    # crosses between monitors with different refresh rates (hardware cursor plane)
+    environment.sessionVariables.KWIN_FORCE_SW_CURSOR = "1";
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;   # login screen runs on Wayland too
