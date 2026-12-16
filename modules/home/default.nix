@@ -10,6 +10,7 @@
     ./flatpak.nix        # apps only available as Flatpak
     ./shell.nix          # terminal basics
     ./power.nix          # sleep, screen, power button
+    ./windows-boot.nix   # start menu entry: restart once into Windows
     ./dolphin.nix        # file manager like Explorer
     ./autostart.nix      # apps that start at login
     ./window-rules.nix   # windows reopen at the position they were closed
