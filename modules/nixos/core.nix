@@ -29,9 +29,11 @@
   };
   nixpkgs.config.allowUnfree = true;                   # NVIDIA, Steam, Spotify, ...
 
-  # sudo: remember the password for 60 min and share it across all terminals
+  # sudo: ask for the password once after boot, then keep it until the next restart (like Bitwarden).
+  # -1 = never expires; the cache lives in /run (tmpfs), so a reboot clears it. "sudo -k" clears it earlier.
+  # timestamp_type=global shares it across all terminals.
   security.sudo.extraConfig = ''
-    Defaults timestamp_timeout=60
+    Defaults timestamp_timeout=-1
     Defaults timestamp_type=global
   '';
 
