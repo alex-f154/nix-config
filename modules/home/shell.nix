@@ -9,7 +9,8 @@
     '';
     initExtra = ''
       fastfetch                  # system info in every new interactive terminal
-      [[ ''${BLE_VERSION-} ]] && ble-attach   # activate ble.sh (grey history suggestions while typing)
+      # suggestion text: plain grey, no box (ble.sh default is a light box with dark text)
+      [[ ''${BLE_VERSION-} ]] && { ble-face -s auto_complete fg=242; ble-attach; }   # activate ble.sh (grey history suggestions while typing)
     '';
   };
 
