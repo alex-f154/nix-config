@@ -27,4 +27,12 @@
   };
 
   services.fwupd.enable = true;      # BIOS/firmware updates from Lenovo via LVFS
+
+  # Touchpad scrolls like on Windows: content follows the fingers (two-finger swipe down = scroll up)
+  home-manager.users.lexo.programs.plasma.input.touchpads = [{
+    name = "ETPS/2 Elantech Touchpad";  # from /proc/bus/input/devices
+    vendorId = "0002";                  # hex, as reported by the kernel
+    productId = "000e";
+    naturalScroll = true;
+  }];
 }
