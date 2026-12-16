@@ -4,7 +4,6 @@
     ./core.nix
     ./avatar.nix         # profile picture for lexo
     ./plasma.nix
-    ./hyprland.nix       # second login session (Hyprland), next to Plasma
     ./audio.nix
     ./bluetooth.nix      # BlueZ, managed via the KDE applet
     ./nvidia.nix
