@@ -17,6 +17,9 @@
     "krohnkite"."KrohnkiteDecrease" = [ ];       # Meta+D would be Win+D (show desktop)
     "krohnkite"."KrohnkiteRotate" = [ ];         # Meta+R would be Win+R (run)
 
+    # Spectacle's default for region recording is Meta+Shift+R and Meta+R; Meta+R is Win+R (rofi)
+    "services/org.kde.spectacle.desktop"."Start/Stop Region Recording" = "Meta+Shift+R";
+
     # KZones' default keys for moving windows are Win+Arrows, which Plasma already uses for
     # quick tiling (Win+Left = left half). Free them so the Windows behaviour stays.
     "kzones"."KZones: Move active window up" = [ ];
