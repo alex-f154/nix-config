@@ -50,7 +50,10 @@ let
   fixedNames = builtins.attrNames cfg;   # sorted as well
   fixedIdOf = name: "fixed-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
 
-  ids = map idOf names ++ map fixedIdOf fixedNames;
+  # Trayscale starts minimized; its own --hide-window flag only hides it on the first start
+  minimizeId = "start-minimized-trayscale";
+
+  ids = map idOf names ++ map fixedIdOf fixedNames ++ [ minimizeId ];
 
   kwrite = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kwinrulesrc";
   # sets one key of one rule group; keys that are not set here (e.g. "position" of a remember rule) are never touched
@@ -111,6 +114,14 @@ in
         (setKey id "positionrule" "4")         # 4 = Remember: saved on close, applied on the next start
       ]) names
     + "\n" + lib.concatMapStringsSep "\n" fixedRule fixedNames
+    + "\n" + lib.concatStringsSep "\n" [
+      (setKey minimizeId "Description" "Start minimized: Trayscale")
+      (setKey minimizeId "types" "1")                # 1 = normal windows only
+      (setKey minimizeId "wmclass" "(?i)trayscale")
+      (setKey minimizeId "wmclassmatch" "3")         # 3 = match the class with a regular expression
+      (setKey minimizeId "minimized" "true")
+      (setKey minimizeId "minimizerule" "3")         # 3 = Apply initially: minimized when the window opens, restorable afterwards
+    ]
     + "\n" + setKey "General" "count" (toString (builtins.length ids))
     + "\n" + setKey "General" "rules" (lib.concatStringsSep "," ids)
   );
