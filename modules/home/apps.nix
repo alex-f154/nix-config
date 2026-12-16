@@ -2,6 +2,8 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    # Win+R run prompt (KRunner is off, see shortcuts.nix)
+    rofi
     # system tools (Task Manager, Event Viewer, Everything)
     mission-center
     kdePackages.ksystemlog

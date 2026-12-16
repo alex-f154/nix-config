@@ -2,7 +2,7 @@
 # Meta+D, Meta+Shift+S, Meta+V, Meta+. -> only the missing ones are added here.
 {
   programs.plasma.shortcuts = {
-    "services/org.kde.krunner.desktop"."_launch" = [ "Alt+Space" "Meta+R" ];  # Win+R
+    "services/org.kde.krunner.desktop"."_launch" = [ ];   # KRunner off: Win+R is rofi now (hotkey below)
     "services/systemsettings.desktop"."_launch" = "Meta+I";                    # Win+I
     "services/io.missioncenter.MissionCenter.desktop"."_launch" = "Ctrl+Shift+Esc";  # task manager
     "services/org.kde.konsole.desktop"."_launch" = [ ];                        # free Ctrl+Alt+T
@@ -23,5 +23,13 @@
     "kzones"."KZones: Move active window down" = [ ];
     "kzones"."KZones: Move active window left" = [ ];
     "kzones"."KZones: Move active window right" = [ ];
+  };
+
+  # Win+R: rofi's run prompt replaces KRunner (rofi itself is installed in apps.nix)
+  programs.plasma.hotkeys.commands.rofi-run = {
+    name = "Rofi run";
+    comment = "Run a command, like Win+R";
+    key = "Meta+R";
+    command = "rofi -show run";
   };
 }
