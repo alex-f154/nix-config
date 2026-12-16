@@ -13,23 +13,23 @@
     filezilla
     # internet and communication
     firefox
-    vesktop #discord
+    vesktop # discord
     bitwarden-desktop
     nextcloud-client
     trayscale
     proton-vpn
     # office and notes
     obsidian
-    # media and creative 
+    # media and creative
     obs-studio
     handbrake
     vlc
     spotify
     # devices and streaming
-    streamcontroller #streamdeck
-    uxplay #airplay
+    streamcontroller # streamdeck
+    uxplay # airplay
     rpi-imager
-    # dev and CLI tools
+    # dev and CLI tool
     vscode
     termius
     git
