@@ -20,7 +20,7 @@
   # Arrange them once in System Settings > Display; Plasma remembers it.
   # The fixed spots below assume this layout: portrait monitor at 0,0, split into halves.
   home-manager.users.lexo.my.fixedWindows = {
-    Spotify = { wmclass = "(?i)spotify"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor
+    Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
     Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
   };
 

@@ -9,6 +9,11 @@ let
   # "#093824" -> "9,56,36" (format KDE uses in kdeglobals)
   hexToRgb = hex:
     lib.concatMapStringsSep "," (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 1 3 5 ];
+  # official Discord logo from the nixpkgs "discord" package; copied out so that only the PNG
+  # ends up in the closure, not the whole Discord client
+  discordIcon = pkgs.runCommand "discord-icon.png" { } ''
+    cp ${pkgs.discord}/share/icons/hicolor/256x256/apps/discord.png $out
+  '';
 in
 {
   options.my.theme = {
@@ -78,6 +83,21 @@ in
     programs.plasma.fonts.general = {
       family = "Inter";        # closest free match to Segoe UI
       pointSize = 10;
+    };
+
+    # Vesktop shows the official Discord logo in the taskbar and app launcher.
+    # Own copy of the desktop entry in ~/.local/share/applications (it takes precedence over
+    # the package's file). Only the icon differs; Exec and StartupWMClass match the package,
+    # so the taskbar still links the window to this launcher.
+    xdg.desktopEntries.vesktop = {
+      name = "Vesktop";
+      genericName = "Internet Messenger";
+      comment = "Alternative Discord client with Vencord built-in";
+      exec = "${pkgs.vesktop}/bin/vesktop %U";
+      icon = "${discordIcon}";                       # the look change
+      categories = [ "Network" "InstantMessaging" "Chat" ];
+      mimeType = [ "x-scheme-handler/discord" ];
+      settings.StartupWMClass = "Vesktop";           # window class of Vesktop
     };
   };
 }

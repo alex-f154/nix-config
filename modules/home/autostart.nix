@@ -1,6 +1,6 @@
 # Apps that start automatically at login, declared as XDG autostart entries.
 # Every app is on by default; a host turns off what it does not need
-# (e.g. hosts/solar/default.nix sets home-manager.users.lexo.my.autostart.spotify = false).
+# (e.g. hosts/solar/default.nix sets home-manager.users.lexo.my.autostart.sonora = false).
 { config, lib, pkgs, ... }:
 let
   cfg = config.my.autostart;
@@ -34,8 +34,13 @@ in
     };
     spotify = lib.mkOption {
       type = lib.types.bool;
-      default = true;
+      default = false;   # off: Sonora takes its place
       description = "Start Spotify at login.";
+    };
+    sonora = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Start Sonora (music player, Flatpak) at login.";
     };
     trayscale = lib.mkOption {
       type = lib.types.bool;
@@ -48,6 +53,7 @@ in
     (lib.mkIf cfg.bitwarden (autostart "bitwarden" "Bitwarden" "${pkgs.bitwarden-desktop}/bin/bitwarden --autostart"))
     (lib.mkIf cfg.vesktop (autostart "vesktop" "Vesktop" "${pkgs.vesktop}/bin/vesktop"))   # window opens directly, no --start-minimized
     (lib.mkIf cfg.spotify (autostart "spotify" "Spotify" "${pkgs.spotify}/bin/spotify"))
+    (lib.mkIf cfg.sonora (autostart "sonora" "Sonora" "${pkgs.flatpak}/bin/flatpak run io.github.nolight132.sonora"))   # Flatpak, so started via flatpak run
     (lib.mkIf cfg.trayscale (autostart "trayscale" "Trayscale" "${pkgs.trayscale}/bin/trayscale --hide-window"))
   ];
 }

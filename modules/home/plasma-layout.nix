@@ -24,7 +24,33 @@ let
       name = "Halves";
       zones = [ (zone 0 0 50 100) (zone 50 0 50 100) ];
     }
+    # Portrait layouts (MSI 1080x1920, DP-2): stacked rows instead of columns.
+    # KZones has one shared list, so these also show on the landscape monitor; they are
+    # appended last so the numbers 1-4 above stay the same.
+    {                                        # 5: top half, bottom half (same spots as Sonora/Vesktop)
+      name = "Portrait Halves";
+      row = 2;                               # shown in the second row of the selector
+      zones = [ (zone 0 0 100 50) (zone 0 50 100 50) ];
+    }
+    {                                        # 6: top two thirds, bottom third
+      name = "Portrait Two Thirds";
+      row = 2;
+      zones = [ (zone 0 0 100 66) (zone 0 66 100 34) ];
+    }
+    {                                        # 7: three equal rows
+      name = "Portrait Thirds";
+      row = 2;
+      zones = [ (zone 0 0 100 33) (zone 0 33 100 34) (zone 0 67 100 33) ];
+    }
   ];
+
+  # KZones 0.9.2 with the patched selector: layouts with "row": 2 appear in a second row.
+  # Only the picker is replaced; the rest of the script is the nixpkgs build.
+  kzones = pkgs.kdePackages.kzones.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      cp ${./kzones/Selector.qml} $out/share/kwin/scripts/kzones/contents/ui/components/Selector.qml
+    '';
+  });
 in
 {
   programs.plasma = {
@@ -45,8 +71,8 @@ in
             "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
         }
         {
-          # task manager like Windows "never combine": pinned apps = icon only,
-          # open windows = icon + title
+          # task manager like Windows: one icon per program, windows and tabs do not add icons,
+          # and the order of the icons stays fixed (manual sorting)
           name = "org.kde.plasma.taskmanager";
           config.General = {
             launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") ([
@@ -54,7 +80,7 @@ in
               "org.kde.dolphin"             # Explorer
               "kitty"                       # terminal (PowerShell)
               "firefox"
-              "spotify"
+              "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
               "vesktop"                     # Discord
               "termius-app"
               "code"                        # VS Code
@@ -65,7 +91,8 @@ in
             ++ lib.optional osConfig.my.gaming.enable "steam"
             ++ lib.optional osConfig.my.virtualisation.enable "virt-manager"   # Hyper-V Manager
             ));
-            groupingStrategy = 0;           # never group windows of one app
+            groupingStrategy = 1;           # group by program: all windows of one app share one icon
+            sortingStrategy = 1;            # manual: icons keep their place, new apps go to the end
             maxStripes = 1;                 # one row
           };
         }
@@ -90,21 +117,17 @@ in
       right = [ "minimize" "maximize" "close" ];   # Windows button order
     };
 
-    # Krohnkite (auto-tiling) is off: it tiles every window, which fights with snapping.
-    configFile.kwinrc.Plugins.krohnkiteEnabled = false;  # script stays installed, not running
-
     # KZones: FancyZones-like snapping. Drag a window to the top edge to pick a layout.
     configFile.kwinrc.Plugins.kzonesEnabled = true;      # turn the script on
     configFile.kwinrc."Script-kzones".layoutsJson = builtins.toJSON kzonesLayouts;   # snap layouts, see the let block above
     configFile.kwinrc."Script-kzones".zoneOverlayShowWhen = 1;   # 0 = while moving, 1 = only on the toggle shortcut
-    # Spotify and Vesktop are not tiled: they keep their fixed spot from my.fixedWindows (comma-separated classes)
-    configFile.kwinrc."Script-krohnkite".ignoreClass = "spotify,vesktop";
+    configFile.kwinrc."Script-kzones".trackLayoutPerScreen = true;   # each monitor keeps its own active layout (portrait stays on a portrait layout)
 
     # Hide "Switch user" in the Plasma menu and on the lock screen. Visitors log in
     # after lexo logs out (login screen), so no session is switched while lexo is running.
     configFile.kdeglobals."KDE Action Restrictions"."action/switch_user" = false;
   };
 
-  # the scripts themselves; KWin finds them in the user profile
-  home.packages = [ pkgs.kdePackages.krohnkite pkgs.kdePackages.kzones ];
+  # the KZones script; KWin finds it in the user profile
+  home.packages = [ kzones ];
 }

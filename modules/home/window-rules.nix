@@ -12,7 +12,7 @@ let
   cfg = config.my.fixedWindows;
 
   # app name -> window class as regex; (?i) ignores case
-  # (Spotify is not here: it has a fixed spot in my.fixedWindows instead)
+  # (Sonora is not here: it has a fixed spot in my.fixedWindows instead)
   apps = {
     "Firefox"              = "(?i)firefox";
     "kitty"                = "(?i)kitty";

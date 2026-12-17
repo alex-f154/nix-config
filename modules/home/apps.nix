@@ -16,6 +16,7 @@
     # internet and communication
     firefox
     vesktop # discord
+    zapfast # fast native WhatsApp client
     bitwarden-desktop
     nextcloud-client
     trayscale

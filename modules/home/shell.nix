@@ -10,6 +10,12 @@
     initExtra = ''
       fastfetch                  # system info in every new interactive terminal
       # suggestion text: plain grey, no box (ble.sh default is a light box with dark text)
+      # keep kitty on legacy key codes while editing: with the kitty keyboard protocol ble.sh mis-decodes Ctrl+Backspace
+      # (it wipes the whole line) and Alt+Backspace; legacy codes are bound below
+      [[ ''${BLE_VERSION-} ]] && bleopt term_modifyOtherKeys_internal=disabled
+      # word deletion: Ctrl+Backspace sends ^H (ble.sh default: one char); Alt+Backspace sends ESC DEL (ble.sh name M-C-?)
+      # and Alt+Delete only copied the word by default, so they are bound to kill (delete + copy) instead
+      [[ ''${BLE_VERSION-} ]] && { ble-bind -f 'C-h' 'delete-backward-cword'; ble-bind -f 'M-C-?' 'kill-backward-cword'; ble-bind -f 'M-delete' 'kill-forward-cword'; }
       [[ ''${BLE_VERSION-} ]] && { ble-face -s auto_complete fg=242; ble-attach; }   # activate ble.sh (grey history suggestions while typing)
     '';
   };
@@ -70,9 +76,9 @@
       "ctrl+w" = "close_tab";
       "ctrl+c" = "copy_or_interrupt";       # copy if text is selected, else Ctrl+C
       # "ctrl+v" = "paste_from_clipboard";  # disabled: kitty ate Ctrl+V, so Claude Code never got image pastes
-      # splits (Windows Terminal style: Alt+Shift+minus / Alt+Shift+plus)
-      "alt+shift+minus" = "launch --location=hsplit --cwd=current";  # new pane below
-      "alt+shift+0"     = "launch --location=vsplit --cwd=current";  # new pane to the right (German layout: = is Shift+0)
+      # splits: Alt+Shift+minus (below) and Alt+Shift+numbersign (right); numbersign = the # key on the German layout
+      "alt+shift+minus"     = "launch --location=hsplit --cwd=current";  # new pane below
+      "alt+shift+numbersign" = "launch --location=vsplit --cwd=current";  # new pane to the right
       "ctrl+shift+w"    = "close_window";   # close only the active pane
       # move focus between panes (Ctrl+Shift+arrows, bash word jump stays on Ctrl+Left/Right)
       "ctrl+shift+left"  = "neighboring_window left";
