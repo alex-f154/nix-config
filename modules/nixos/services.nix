@@ -12,13 +12,19 @@
       services.flatpak.enable = true;               # fallback for apps not in nixpkgs
 
       # RDP server (KDE krdp), e.g. for the Windows Remote Desktop client at work.
+      # OFF for now: krdpserver needs a TLS certificate and key, none is configured yet (tasks/task_007).
+      # To turn it on later: set a cert/key, then wantedBy below and Autostart in krdpserverrc back to true.
       # No firewall rule on purpose: port 3389 is only reachable via tailscale0 (trusted above).
       # Login: lexo's normal system password (PAM), no extra RDP password in KWallet.
       environment.systemPackages = [ pkgs.kdePackages.krdp ];  # server + "Remote Desktop" page in System Settings
       systemd.user.services."app-org.kde.krdpserver" = {     # same name as upstream unit, so System Settings sees it
         description = "KRDP Server";
         after = [ "plasma-xdg-desktop-portal-kde.service" "plasma-core.target" ];
-        wantedBy = [ "plasma-workspace.target" ];            # start with every Plasma session
+        wantedBy = [ ];                                      # not started with Plasma while RDP is off (no TLS cert yet)
+        unitConfig = {
+          StartLimitIntervalSec = 120;                       # count restarts over 2 minutes
+          StartLimitBurst = 3;                               # give up after 3 failed starts (e.g. no TLS cert configured)
+        };
         serviceConfig = {
           Type = "exec";
           ExecStart = "${pkgs.kdePackages.krdp}/bin/krdpserver";
@@ -28,7 +34,7 @@
       };
       home-manager.users.lexo.programs.plasma.configFile.krdpserverrc.General = {
         SystemUserEnabled = true;   # log in with the system user/password via PAM
-        Autostart = true;           # matches the unit above (shown as enabled in System Settings)
+        Autostart = false;          # RDP off until a TLS cert and key are configured (tasks/task_007)
         AdaptiveQuality = true;     # lower quality on slow links (mobile hotspot etc.)
       };
     }
