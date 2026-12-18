@@ -5,7 +5,7 @@ Mark items with `[x]` when they are done and tested with `just check`.
 
 ## Stage 1: Look (modules/home/theme.nix)
 
-- [ ] Change the color scheme (current one is not liked; decide which one)
+- [ ] Change the color scheme (current one is not liked; decide which one). Kitty and fastfetch: Catppuccin Mocha, ticket `tasks/task_022_catppuccin-kitty-fastfetch.md` (in progress). Plasma still open.
 - [ ] Change the font to GoMono Nerd Font (nixpkgs: `nerd-fonts.go-mono`, checked and available). Ticket: `tasks/task_015_gomono-font.md`
       Reference video: https://www.youtube.com/watch?v=bN-cnzQJBkY
 - [ ] Optional, from the same setup: cursor from gnome-look 1503665, icon pack from KDE Store 1733286
@@ -35,6 +35,8 @@ Mark items with `[x]` when they are done and tested with `just check`.
 ## Progress log
 
 Newest entries at the top. Each entry: date, what changed, files, follow-ups.
+
+- **2026-12-18**: Kitty and fastfetch use Catppuccin Mocha (Plasma unchanged). Ticket: `tasks/task_022_catppuccin-kitty-fastfetch.md` (in progress). Files: `modules/home/theme.nix`, `modules/home/shell.nix`, `TODO.md`. `just check` passes; not applied yet. Follow-ups: `just switch`, open a new terminal, check the colours.
 
 - **2026-12-18**: `nebula-fetch` replaces `fastfetch` in new Kitty terminals: a coloured ASCII planet with a ring turns on its own axis on the left of the info text. Kitty plays 60 PNG frames rendered at build time from `assets/nebula/render.awk`. The earlier background loop was dropped: it shared the save-cursor slot with ble.sh and moved the typing cursor. Ticket: `tasks/task_021_animated-nebula-fastfetch.md` (in progress). Files: `assets/nebula/render.awk`, `modules/home/nebula-fetch.nix`, `modules/home/shell.nix`, `modules/home/default.nix`. `just check` passes; `nix build` passes ShellCheck; not applied yet. Follow-ups: `just switch`, open a new terminal, check the planet and the text position.
 

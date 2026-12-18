@@ -28,7 +28,15 @@
         source = "nixos_small";   # built-in small logo; "nixos" = full size
         padding.right = 2;
       };
-      display.separator = "  ";
+      display = {
+        separator = "  ";
+        # Catppuccin Mocha, the same palette as the Kitty theme in theme.nix
+        color = {
+          title = "#f5c2e7";     # user@host: pink
+          keys = "#cba6f7";      # labels (OS, CPU, ...): mauve
+          output = "#cdd6f4";    # values: text colour
+        };
+      };
       modules = [
         "title"     # user@host
         "os"
@@ -59,7 +67,6 @@
   # kitty as main terminal: GPU rendering, images (fastfetch logos), declarative ricing
   programs.kitty = {
     enable = true;
-    themeFile = "everforest_dark_medium";   # forest green, fits the Evergreen accent
     font = { name = "JetBrains Mono"; size = 11; };
     settings = {
       background_opacity = "0.92";          # slight see-through

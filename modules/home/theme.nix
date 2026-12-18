@@ -105,6 +105,10 @@ in
       };
     };
 
+    # Kitty colours: Catppuccin Mocha (theme file from the kitty-themes package).
+    # Set here because colours belong to the look layer; shell.nix keeps the rest of Kitty.
+    programs.kitty.themeFile = "Catppuccin-Mocha";
+
     # Vesktop shows the official Discord logo in the taskbar and app launcher.
     # Own copy of the desktop entry in ~/.local/share/applications (it takes precedence over
     # the package's file). Only the icon differs; Exec and StartupWMClass match the package,
