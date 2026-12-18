@@ -81,7 +81,8 @@ let
       control "a=a,i=1,s=3,v=1,q=2"
 
       # 4. the info text, every line indented past the planet
-      info=$(fastfetch --logo none | sed "s/^/$pad/")
+      # --pipe false keeps the colours: fastfetch drops them whenever its output goes into a pipe
+      info=$(fastfetch --logo none --pipe false | sed "s/^/$pad/")
       lines=$(printf '%s\n' "$info" | wc -l)
       printf '%s\n' "$info"
 
