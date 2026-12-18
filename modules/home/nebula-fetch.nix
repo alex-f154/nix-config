@@ -2,8 +2,9 @@
 # The planet is drawn as coloured characters (assets/nebula/render.awk), turned into PNG frames
 # at build time, and played by Kitty as an animation. Kitty plays the frames itself, so the
 # shell is never touched: no cursor tricks, no background loop. Other terminals get plain fastfetch.
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
+  cfg = config.my.nebulaFetch;
   frameCount = 60;   # frames per full turn
   frameGap = 100;    # ms between frames: 60 * 100 ms = 6 s per turn
   width = 40;        # planet area in columns
@@ -94,5 +95,9 @@ let
   };
 in
 {
-  home.packages = [ nebulaFetch ];   # run as `nebula-fetch`
+  options.my.nebulaFetch.enable = lib.mkEnableOption "the animated Nebula planet in new terminals (nebula-fetch) instead of plain fastfetch";
+
+  config = lib.mkIf cfg.enable {
+    home.packages = [ nebulaFetch ];   # run as `nebula-fetch`, called by shell.nix
+  };
 }

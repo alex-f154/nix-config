@@ -1,5 +1,5 @@
 # Terminal basics
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.bash = {
     enable = true;
@@ -8,7 +8,7 @@
       source -- ${pkgs.blesh}/share/blesh/ble.sh --noattach   # fish-style inline autosuggestions for bash
     '';
     initExtra = ''
-      nebula-fetch               # system info in every new interactive terminal, with the animated Nebula symbol in Kitty
+      ${if config.my.nebulaFetch.enable then "nebula-fetch" else "fastfetch"}   # system info in every new interactive terminal (Nebula planet only on nebula)
       # suggestion text: plain grey, no box (ble.sh default is a light box with dark text)
       # keep kitty on legacy key codes while editing: with the kitty keyboard protocol ble.sh mis-decodes Ctrl+Backspace
       # (it wipes the whole line) and Alt+Backspace; legacy codes are bound below

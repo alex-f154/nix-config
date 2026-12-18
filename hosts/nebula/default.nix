@@ -19,6 +19,9 @@
   # Monitors: iiyama 1440p 240 Hz (main, DP-3) + MSI 1080x1920 portrait (DP-2, left of the main).
   # Arrange them once in System Settings > Display; Plasma remembers it.
   # The fixed spots below assume this layout: portrait monitor at 0,0, split into halves.
+  # animated Nebula planet in every new Kitty terminal (other hosts get plain fastfetch)
+  home-manager.users.lexo.my.nebulaFetch.enable = true;
+
   home-manager.users.lexo.my.fixedWindows = {
     Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
     Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
