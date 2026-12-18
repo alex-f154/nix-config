@@ -30,6 +30,7 @@
       };
       display = {
         separator = "  ";
+        key.type = "both-1";   # icon and label, one space between them
         # Catppuccin Mocha, the same palette as the Kitty theme in theme.nix
         color = {
           title = "#f5c2e7";     # user@host: pink
@@ -37,16 +38,27 @@
           output = "#cdd6f4";    # values: text colour
         };
       };
+      # groups separated by empty lines ("break"); no battery, this is a desktop
       modules = [
-        "title"     # user@host
-        "os"
-        "kernel"
-        "uptime"
-        "de"        # Plasma version
-        "cpu"
-        "gpu"
-        "memory"
-        "disk"
+        "title"
+        "break"
+        { type = "os"; key = "OS"; }
+        { type = "kernel"; key = "Kernel"; }
+        { type = "uptime"; key = "Uptime"; }
+        { type = "packages"; key = "Pkgs"; }
+        "break"
+        { type = "de"; key = "DE"; }           # KDE Plasma version
+        { type = "wm"; key = "WM"; }
+        { type = "shell"; key = "Shell"; }
+        { type = "terminal"; key = "Term"; }
+        "break"
+        { type = "cpu"; key = "CPU"; }
+        { type = "gpu"; key = "GPU"; }
+        { type = "memory"; key = "RAM"; }
+        { type = "disk"; key = "Disk"; folders = "/"; }
+        { type = "disk"; key = "Data"; folders = "/mnt/data"; }   # Windows data disk
+        "break"
+        { type = "colors"; symbol = "circle"; }   # the 16 terminal colours as dots
       ];
     };
   };

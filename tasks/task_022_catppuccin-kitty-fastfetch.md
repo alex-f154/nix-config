@@ -26,6 +26,9 @@ Out of scope: the Plasma colour scheme and accent (TODO Stage 1, still open), th
 - 2026-12-18 [claude] Kitty theme set to `Catppuccin-Mocha` in `modules/home/theme.nix`; the old `themeFile` line in `modules/home/shell.nix` removed. Checked: the built `kitty.conf` includes the theme (background `#1E1E2E`, foreground `#CDD6F4`).
 - 2026-12-18 [claude] fastfetch colours in `modules/home/shell.nix`: title `#f5c2e7`, keys `#cba6f7`, output `#cdd6f4`. Checked in a pty with a test config: hex colours come out as truecolour codes. `just check` passes.
 
+- 2026-12-18 [user] fastfetch text was still in the default colours: fastfetch drops colours when its output goes into a pipe. `nebula-fetch` now uses `--pipe false` (branch `fastfetch-pipe-colours`, commit `a8679f6`). Confirmed on screen by the user.
+- 2026-12-18 [user] Asked for a layout like a reference screenshot, without battery. Layout in `modules/home/shell.nix`: groups separated by `break`, icon and label per line (`display.key.type = "both-1"`), Pkgs, DE, WM, Shell, Term, CPU, GPU, RAM, Disk and Data (`/mnt/data`), colour dots at the end. Checked with the generated config file: `just check` passes.
+
 ## Open follow-ups
 - [ ] `just switch`, then open a new Kitty window: the theme and the fastfetch colours show.
 - [ ] Decide whether Plasma follows (colour scheme and accent), TODO Stage 1.
