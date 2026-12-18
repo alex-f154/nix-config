@@ -21,6 +21,23 @@ Notes:
 - The WM, shell and file manager are Noctalia-project tools and probably Wayland-focused. We use KDE Plasma, so only the look parts (font, cursor, icons, wallpaper) transfer directly.
 - Luciole is not in nixpkgs. See TODO.md, stage 2.
 
+## Colour themes
+
+Not tied to one creator. Candidates for the colour scheme in `TODO.md`, stage 1.
+
+### Catppuccin Mocha
+
+- Source: https://catppuccin.com (ports for KDE, GTK, Kitty and more: https://github.com/catppuccin)
+- Dark flavour of Catppuccin. Pastel colours on a cool blue-purple base.
+- Base `#1e1e2e`, text `#cdd6f4`, accent mauve `#cba6f7`
+
+### Gruvbox Dark
+
+- Source: https://github.com/morhetz/gruvbox
+- Warm, retro palette with higher contrast.
+- Background `#282828`, text `#ebdbb2`, accent yellow `#fabd2f`
+- Already used for rofi (`programs.rofi.theme` in `modules/home/theme.nix`). The rest of the desktop is not on it yet.
+
 ## Zed editor
 
 - Source: https://zed.dev (code: https://github.com/zed-industries/zed)
