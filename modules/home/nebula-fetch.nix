@@ -8,7 +8,8 @@ let
   frameCount = 60;   # frames per full turn
   frameGap = 100;    # ms between frames: 60 * 100 ms = 6 s per turn
   width = 40;        # planet area in columns
-  height = 12;       # planet area in rows
+  height = 19;       # rows the planet is drawn in: the number of info lines in shell.nix, so it fills the block
+                     # (the script stretches the picture to the real line count if the text changes)
   textIndent = 42;   # columns skipped so the info text starts right of the planet
 
   # fonts for librsvg: the planet's characters use a monospace font
@@ -70,8 +71,13 @@ let
         printf '%s_G%s%s' "$esc" "$1" "$st"
       }
 
-      # 1. first frame: show it at the cursor (the top left of the planet area); C=1 keeps the cursor there
-      transmit "a=T,i=1,f=100,r=${toString height},c=${toString width},C=1,q=2" "q=2" "$frames_dir/frame-00.png"
+      # the info text first, so the planet can take exactly the height of the text block
+      # --pipe false keeps the colours: fastfetch drops them whenever its output goes into a pipe
+      info=$(fastfetch --logo none --pipe false | sed "s/^/$pad/")
+      lines=$(printf '%s\n' "$info" | wc -l)
+
+      # 1. first frame: show it at the cursor (the top left of the block); C=1 keeps the cursor there
+      transmit "a=T,i=1,f=100,r=$lines,c=${toString width},C=1,q=2" "q=2" "$frames_dir/frame-00.png"
       # 2. the other frames, each with a gap, under the same image id
       for n in $(seq 1 ${toString (frameCount - 1)}); do
         transmit "a=f,i=1,f=100,z=${toString frameGap},q=2" "a=f,q=2" "$(printf '%s/frame-%02d.png' "$frames_dir" "$n")"
@@ -80,18 +86,9 @@ let
       control "a=a,i=1,r=1,z=${toString frameGap},q=2"
       control "a=a,i=1,s=3,v=1,q=2"
 
-      # 4. the info text, every line indented past the planet
-      # --pipe false keeps the colours: fastfetch drops them whenever its output goes into a pipe
-      info=$(fastfetch --logo none --pipe false | sed "s/^/$pad/")
-      lines=$(printf '%s\n' "$info" | wc -l)
+      # 4. the info text, every line indented past the planet; the planet has the same height,
+      # so there is no empty space under it and the prompt comes below both
       printf '%s\n' "$info"
-
-      # 5. the planet is taller than the info text: add empty lines so the prompt comes below it
-      spare=$(( ${toString height} - lines ))
-      while [ "$spare" -gt 0 ]; do
-        printf '\n'
-        spare=$((spare - 1))
-      done
     '';
   };
 in
@@ -100,5 +97,8 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [ nebulaFetch ];   # run as `nebula-fetch`, called by shell.nix
+    # on this host, plain `fastfetch` in an interactive shell is the same command: one name to remember.
+    # Scripts are not affected, aliases only work in interactive shells.
+    programs.bash.shellAliases.fastfetch = "nebula-fetch";
   };
 }

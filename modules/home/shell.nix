@@ -50,7 +50,9 @@
         { type = "de"; key = "DE"; }           # KDE Plasma version
         { type = "wm"; key = "WM"; }
         { type = "shell"; key = "Shell"; }
-        { type = "terminal"; key = "Term"; }
+        # fixed to kitty: this repo uses kitty everywhere, and nebula-fetch runs as a wrapper,
+        # so fastfetch would otherwise report the wrapper as the terminal
+        { type = "terminal"; key = "Term"; format = "kitty"; }
         "break"
         { type = "cpu"; key = "CPU"; }
         { type = "gpu"; key = "GPU"; }

@@ -39,6 +39,15 @@ Out of scope: other hosts' symbols (Vital, Zenith, vm-nebula, solar), the final 
 - 2026-12-18 [user] `just switch` ran; the colours show. Screenshot: no prompt, Ctrl+C needed before typing.
 - 2026-12-18 [claude] Cause found in the screenshot: the planet (12 rows) is taller than the info text (about 10 rows). Its last rows drew over the prompt line, so the prompt was never visible and the cursor jumped. Fix: `nebula-fetch` adds empty lines until the info block is as tall as the planet, so the prompt comes below it. Files: `modules/home/nebula-fetch.nix`. `just check` passes, `nix build` passes, pty test: planet rows 18 to 29, prompt row 30. Not yet confirmed on screen.
 
+- 2026-12-18 [user] Asked for the planet tilted 45 degrees, and the ring to move too. Decision: option A (tilt) combined with option B (the ring opens and closes once per turn), as the comparison page recommended.
+- 2026-12-18 [claude] `assets/nebula/render.awk`: axis and ring tilted 45 degrees (screen point turned into the planet's frame, light turned the same way), ring flatness `0.4 + 0.22 * sin(theta)`. Checked by rendering frames 0 and 15 to PNG. `modules/home/nebula-fetch.nix`: `fastfetch` is an alias for `nebula-fetch` on nebula only. `just check` passes; the alias evaluates on nebula and is absent on solar. Not committed yet; not applied yet.
+
+- 2026-12-18 [user] `just switch` done. The planet was cut off at the top and bottom (the tilted ring needs about 7 rows above and below the centre), and fastfetch showed `nebula-fetch` as the terminal.
+- 2026-12-18 [claude] Planet larger: `Rx = 10.5`, `Ry = 5.25` in `assets/nebula/render.awk`; area 14 rows (`height = 14` in `modules/home/nebula-fetch.nix`). Rendered frames checked as PNG. Terminal module fixed to `format = "kitty"` in `modules/home/shell.nix`, because the wrapper hides the real terminal. `just check` passes. Not applied yet.
+
+- 2026-12-18 [user] Too much empty space under the planet: either centred, or no empty space.
+- 2026-12-18 [claude] The planet now takes the height of the info text: `height = 19` in `modules/home/nebula-fetch.nix` (the 19 info lines), and the script computes the info first and places the picture with `r=<info lines>`, so it stays in step with the text. The old spare-lines logic is gone. Checked: placement `r=19` against 19 info lines. `just check` and `nix build` pass. Not applied yet.
+
 ## Open follow-ups
 - [ ] Confirm on screen after `just switch`: prompt visible, typing works without Ctrl+C.
 - [ ] Measure the start: `time bash -ic exit` vs. `time NEBULA_ANIMATE=0 bash -ic exit` in a new Kitty window.
