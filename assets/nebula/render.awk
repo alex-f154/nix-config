@@ -1,18 +1,19 @@
 # Renders the frames of a spinning ASCII planet with a ring and a hazy nebula surface.
 # The planet turns around its own vertical axis, so the haze drifts across the surface.
 # Colours follow the Terraria Nebula Blaze: violet-pink glow, hot white core, sparkles.
+# Output is SVG (one character per cell, coloured), so Nix can turn it into PNG frames for Kitty.
 # Usage: awk -v frames=60 -v W=40 -v H=12 -v outdir=DIR -f render.awk
-# Writes DIR/frame-NN.txt: H lines of W characters each, with 256-colour codes.
+# Writes DIR/frame-NN.svg
 BEGIN {
-  esc = sprintf("%c", 27)
+  cw = 10; chh = 20; fs = 16           # cell size in pixels and font size
   pi = 3.14159265
   ramp = " .:-=+*#%@"                  # shading from dark to bright
   nr = length(ramp)
-  # nebula colours from dark violet to light pink (256-colour palette numbers)
-  npal = split("53 54 55 91 127 129 165 171 177 213 219 225", pal, " ")
-  hot = 231                            # white hot spot
-  ringFront = 219; ringBack = 97       # pink ring in front, muted violet behind
-  starDim = 60                         # stars
+  # nebula colours from dark violet to light pink, then the hot core
+  npal = split("#5f005f #5f0087 #5f00af #870087 #af00af #af00ff #d700d7 #d75fff #d787ff #ff87ff #ffafff #ffd7ff", pal, " ")
+  hot = "#ffffff"
+  ringFront = "#ffafff"; ringBack = "#875faf"
+  starDim = "#5f5f87"
   Rx = 9.5                             # sphere radius in columns
   Ry = 4.75                            # sphere radius in rows; a row is about twice as tall as a column
   tilt = 0.4                           # ring flatness: smaller = seen more from the side
@@ -22,13 +23,12 @@ BEGIN {
 
   for (f = 0; f < frames; f++) {
     theta = 2 * pi * f / frames        # spin angle of this frame
-    file = sprintf("%s/frame-%02d.txt", outdir, f)
+    file = sprintf("%s/frame-%02d.svg", outdir, f)
+    print "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" W * cw "\" height=\"" H * chh "\">" > file
     for (row = 0; row < H; row++) {
-      line = ""
-      last = -1
       for (col = 0; col < W; col++) {
-        ch = " "
-        c = -1                         # colour of this character, -1 = keep the last one
+        ch = ""
+        c = ""
         u = (col + 0.5 - W / 2) / Rx   # horizontal position, sphere units
         v = (row + 0.5 - H / 2) / Ry   # vertical position, sphere units (down is positive)
         d2 = u * u + v * v
@@ -72,13 +72,14 @@ BEGIN {
           if (h < 3 && (f + h) % 20 < 10) { ch = "."; c = starDim }
         }
 
-        if (c < 0) c = last
-        if (c != last) { line = line esc "[38;5;" c "m"; last = c }
-        line = line ch
+        if (ch != "") {
+          x_px = col * cw + cw / 2
+          y_px = row * chh + chh * 0.8
+          print "<text x=\"" x_px "\" y=\"" y_px "\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"" fs "\" fill=\"" c "\">" ch "</text>" > file
+        }
       }
-      lines[row] = line esc "[0m"
     }
-    for (row = 0; row < H; row++) print lines[row] > file
+    print "</svg>" > file
     close(file)
   }
 }
