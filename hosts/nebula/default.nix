@@ -29,9 +29,9 @@
   services.pipewire.wireplumber.extraConfig."51-nebula-audio-names" = {
     "monitor.alsa.rules" = [
       {
-        # Onboard Realtek ALC1220 analog output (3.5 mm jack) -> Logitech speakers
+        # Onboard Realtek ALC1220 analog output (3.5 mm jack, AUX) -> Edifier M60 speakers
         matches = [{ "node.name" = "alsa_output.pci-0000_08_00.4.analog-stereo"; }];
-        actions.update-props."node.description" = "Z207";
+        actions.update-props."node.description" = "Edifier M60";
       }
       {
         # C-Media USB sound card (output and input) -> IEM

@@ -8,7 +8,7 @@
       source -- ${pkgs.blesh}/share/blesh/ble.sh --noattach   # fish-style inline autosuggestions for bash
     '';
     initExtra = ''
-      fastfetch                  # system info in every new interactive terminal
+      nebula-fetch               # system info in every new interactive terminal, with the animated Nebula symbol in Kitty
       # suggestion text: plain grey, no box (ble.sh default is a light box with dark text)
       # keep kitty on legacy key codes while editing: with the kitty keyboard protocol ble.sh mis-decodes Ctrl+Backspace
       # (it wipes the whole line) and Alt+Backspace; legacy codes are bound below
@@ -94,7 +94,7 @@
     };
   };
 
-  # make kitty the default terminal in Plasma (Dolphin "Open Terminal", context menus)
+  # make kitty the default terminal in Plasma (Luciole "Open Terminal", context menus)
   programs.plasma.configFile.kdeglobals.General = {
     TerminalApplication = "kitty";
     TerminalService = "kitty.desktop";

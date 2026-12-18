@@ -1,15 +1,36 @@
 # Programs from the Windows inventory (GUI first)
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
+let
+  # file types that opened with VLC / micro before Home Manager took over ~/.config/mimeapps.list
+  # audio also goes to Dragon Player; VLC was removed
+  audioTypes = [
+    "audio/aac" "audio/mp4" "audio/mpeg" "audio/mpegurl" "audio/ogg" "audio/vnd.rn-realaudio"
+    "audio/vorbis" "audio/x-flac" "audio/x-mp3" "audio/x-mpegurl" "audio/x-ms-wma" "audio/x-musepack"
+    "audio/x-oggflac" "audio/x-pn-realaudio" "audio/x-scpls" "audio/x-speex" "audio/x-vorbis"
+    "audio/x-vorbis+ogg" "audio/x-wav"
+  ];
+  # video goes to Dragon Player (KDE); VLC was removed because its window froze on this NVIDIA setup
+  videoTypes = [
+    "application/x-matroska"
+    "video/3gp" "video/3gpp" "video/3gpp2" "video/avi" "video/divx" "video/dv" "video/fli" "video/flv"
+    "video/mp2t" "video/mp4" "video/mp4v-es" "video/mpeg" "video/msvideo" "video/ogg" "video/quicktime"
+    "video/vnd.divx" "video/vnd.mpegurl" "video/vnd.rn-realvideo" "video/webm" "video/x-avi"
+    "video/x-flv" "video/x-m4v" "video/x-matroska" "video/x-mpeg2" "video/x-ms-asf" "video/x-ms-wmv"
+    "video/x-ms-wmx" "video/x-msvideo" "video/x-ogm" "video/x-ogm+ogg" "video/x-theora" "video/x-theora+ogg"
+  ];
+  microTypes = [
+    "application/json" "application/x-docbook+xml" "application/x-yaml"
+    "text/markdown" "text/plain" "text/x-cmake"
+  ];
+in
 {
   home.packages = with pkgs; [
-    # Win+R run prompt (KRunner is off, see shortcuts.nix)
-    rofi
     # system tools (Task Manager, Event Viewer, Everything)
     mission-center
     kdePackages.ksystemlog
     fsearch
     qpwgraph
-    # files and text (Explorer is Dolphin, already in Plasma)
+    # files and text (Explorer is Luciole, see luciole.nix)
     kdePackages.kate
     kdePackages.ark
     filezilla
@@ -26,7 +47,7 @@
     # media and creative
     obs-studio
     handbrake
-    vlc
+    kdePackages.dragon # video and audio player (KDE), default for media files
     spotify
     # devices and streaming
     streamcontroller # streamdeck
@@ -46,6 +67,26 @@
     # Claude Desktop app (chat, Cowork, Claude Code GUI); own package from the official .deb
     (callPackage ../../pkgs/claude-desktop.nix { })
   ];
+
+  # default apps for file types and URL schemes, same as the old mimeapps.list.
+  # The old file listed each one in [Added Associations] and [Default Applications]; both get the same set here
+  xdg.mimeApps = let
+    handlers =
+      lib.genAttrs (videoTypes ++ audioTypes) (_: "org.kde.dragonplayer.desktop")
+      // lib.genAttrs microTypes (_: "micro.desktop")
+      // {
+        "x-scheme-handler/bitwarden" = "bitwarden.desktop";
+        "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+        "x-scheme-handler/discord" = "vesktop.desktop";
+        "x-scheme-handler/ssh" = [ "kitty-open.desktop" "Termius.desktop" ];
+        "x-scheme-handler/termius" = "Termius.desktop";
+      };
+  in {
+    associations.added = handlers;
+    defaultApplications = handlers;
+  };
+  # the old hand-written mimeapps.list is a plain file; overwrite it without a backup (its content is the same as the old backup)
+  xdg.configFile."mimeapps.list".force = true;
 
   # second Claude Code account: own config dir, so its login stays separate
   # first start: run "claude-work" and use /login once

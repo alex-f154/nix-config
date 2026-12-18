@@ -76,16 +76,13 @@ in
           name = "org.kde.plasma.taskmanager";
           config.General = {
             launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") ([
-              "systemsettings"              # Control Panel
-              "org.kde.dolphin"             # Explorer
+              "dev.noctalia.luciole"        # Explorer (Luciole file manager)
               "kitty"                       # terminal (PowerShell)
               "firefox"
               "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
               "vesktop"                     # Discord
               "termius-app"
-              "code"                        # VS Code
               "org.vinegarhq.Sober"         # Roblox
-              "com.obsproject.Studio"       # OBS
             ]
             # pin only what this machine has installed
             ++ lib.optional osConfig.my.gaming.enable "steam"
@@ -108,9 +105,9 @@ in
       ];
     }];
 
-    # Edge barrier: the pointer must be pushed hard to cross into another monitor (default 100).
-    # 0 disables it, so the mouse moves over monitor edges like on Windows.
-    kwin.edgeBarrier = 0;
+    # Edge barrier: how hard the pointer must be pushed to cross into another monitor.
+    # 100 = KWin default (back to the default after the seamless 0 setting).
+    kwin.edgeBarrier = 100;
 
     kwin.titlebarButtons = {
       left = [ ];

@@ -21,6 +21,10 @@
 
     # hardware quirks for laptops (ThinkPad E15 later)
     nixos-hardware.url = "github:NixOS/nixos-hardware";
+
+    # file manager Luciole (Noctalia project, not in nixpkgs); replaces Dolphin.
+    # Own nixpkgs on purpose: its package pins gdk-pixbuf and glycin for unstable
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

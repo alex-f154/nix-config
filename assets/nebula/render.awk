@@ -1,0 +1,84 @@
+# Renders the frames of a spinning ASCII planet with a ring and a hazy nebula surface.
+# The planet turns around its own vertical axis, so the haze drifts across the surface.
+# Colours follow the Terraria Nebula Blaze: violet-pink glow, hot white core, sparkles.
+# Usage: awk -v frames=60 -v W=40 -v H=12 -v outdir=DIR -f render.awk
+# Writes DIR/frame-NN.txt: H lines of W characters each, with 256-colour codes.
+BEGIN {
+  esc = sprintf("%c", 27)
+  pi = 3.14159265
+  ramp = " .:-=+*#%@"                  # shading from dark to bright
+  nr = length(ramp)
+  # nebula colours from dark violet to light pink (256-colour palette numbers)
+  npal = split("53 54 55 91 127 129 165 171 177 213 219 225", pal, " ")
+  hot = 231                            # white hot spot
+  ringFront = 219; ringBack = 97       # pink ring in front, muted violet behind
+  starDim = 60                         # stars
+  Rx = 9.5                             # sphere radius in columns
+  Ry = 4.75                            # sphere radius in rows; a row is about twice as tall as a column
+  tilt = 0.4                           # ring flatness: smaller = seen more from the side
+  Lx = -0.5; Ly = 0.6; Lz = 0.7        # light from the upper left, in front of the planet
+  ln = sqrt(Lx * Lx + Ly * Ly + Lz * Lz)
+  Lx /= ln; Ly /= ln; Lz /= ln
+
+  for (f = 0; f < frames; f++) {
+    theta = 2 * pi * f / frames        # spin angle of this frame
+    file = sprintf("%s/frame-%02d.txt", outdir, f)
+    for (row = 0; row < H; row++) {
+      line = ""
+      last = -1
+      for (col = 0; col < W; col++) {
+        ch = " "
+        c = -1                         # colour of this character, -1 = keep the last one
+        u = (col + 0.5 - W / 2) / Rx   # horizontal position, sphere units
+        v = (row + 0.5 - H / 2) / Ry   # vertical position, sphere units (down is positive)
+        d2 = u * u + v * v
+        onSphere = (d2 <= 1)
+        rr = sqrt(u * u + (v / tilt) * (v / tilt))
+        onRing = (rr > 1.4 && rr < 1.85)
+
+        if (onSphere) {
+          x = u; y = -v; z = sqrt(1 - d2)          # surface normal, y up
+          # spin around the vertical axis: the texture moves with the planet
+          xr = x * cos(theta) + z * sin(theta)
+          zr = -x * sin(theta) + z * cos(theta)
+          lon = atan2(xr, zr)
+          lat = atan2(y, sqrt(xr * xr + zr * zr))
+          # nebula haze: smooth, soft overlapping waves (integer factors keep lon continuous)
+          haze = 0.5 + 0.25 * sin(3 * lon + 2 * lat) + 0.2 * sin(5 * lat - 2 * lon + 1.3) \
+                     + 0.15 * sin(7 * lon + 4 * lat)
+          light = x * Lx + y * Ly + z * Lz
+          if (light < 0) light = 0
+          shade = 0.1 + 0.45 * light + 0.45 * haze
+          if (shade > 0.999) shade = 0.999
+          if (shade < 0) shade = 0
+          if (shade > 0.9) {
+            ch = "*"; c = hot          # bright glints where the light is strongest
+          } else {
+            idx = int(shade * nr) + 1
+            ch = substr(ramp, idx, 1)
+            c = pal[int(shade * npal) + 1]
+          }
+        }
+
+        # ring: a flat ellipse around the planet; the part in front (v > 0) covers the planet
+        if (onRing) {
+          if (v > 0) { ch = "="; c = ringFront }
+          else if (!onSphere) { ch = "-"; c = ringBack }
+        }
+
+        # stars: fixed places in the background, each one twinkles every 20 frames
+        if (!onSphere && !onRing) {
+          h = (col * 73 + row * 151) % 97
+          if (h < 3 && (f + h) % 20 < 10) { ch = "."; c = starDim }
+        }
+
+        if (c < 0) c = last
+        if (c != last) { line = line esc "[38;5;" c "m"; last = c }
+        line = line ch
+      }
+      lines[row] = line esc "[0m"
+    }
+    for (row = 0; row < H; row++) print lines[row] > file
+    close(file)
+  }
+}

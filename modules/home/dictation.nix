@@ -14,6 +14,7 @@ let
     runtimeInputs = with pkgs; [
       coreutils
       gnused
+      gawk          # awk: finds the loudest sample, to detect a dead microphone
       util-linux    # setsid: keeps the recorder alive after the shortcut returns
       pipewire      # pw-record: records from the default microphone
       whisper-cpp   # whisper-cli: offline speech-to-text
@@ -38,11 +39,22 @@ let
         while kill -0 "$pid" 2>/dev/null; do sleep 0.1; done
         rm -f "$pidfile"
 
+        # A dead input (e.g. an EasyEffects source with no microphone behind it) records all zeros.
+        # Whisper turns silence into tags like [MUSIK], so stop here instead.
+        # The first 44 bytes are the WAV header; the loudest 16-bit sample must reach 64 (of 32767).
+        peak=$(od -A n -v -t d2 -j 44 -w2 "$wav" \
+          | awk 'BEGIN { m = 0 } { v = ($1 < 0) ? -$1 : $1; if (v > m) m = v } END { print m + 0 }') || peak=0
+        if [ "$peak" -lt 64 ]; then
+          notify "No sound from the microphone. Check the input device in EasyEffects."
+          exit 0
+        fi
+
         notify "Transcribing..."
         # German forced: the user dictates German with English tech terms mixed in
+        # Remove every bracketed tag whisper adds for non-speech ([BLANK_AUDIO], [MUSIK], ...)
         text=$(whisper-cli -m ${model} -l de -nt -np -f "$wav" 2>/dev/null \
           | tr '\n' ' ' \
-          | sed -e 's/\[BLANK_AUDIO\]//g' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//') || text=""
+          | sed -e 's/\[[^]]*\]//g' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//') || text=""
 
         if [ -z "$text" ]; then
           notify "Nothing recognised"

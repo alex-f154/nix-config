@@ -55,6 +55,30 @@
         ];
       };
       services.hardware.openrgb.enable = true;      # RGB control
+
+      # RGB stays off: the RAM and board lights come back in their default effect after every power cycle,
+      # so this unit sets them to black once per boot, after the OpenRGB server has started.
+      # Device numbers are from `openrgb --list-detailed`: 0-3 = Corsair DRAM sticks, 4 = ASRock B550M Pro4.
+      # If the hardware changes, check the numbers again. To turn RGB back on, remove this unit or set real colors.
+      systemd.services.openrgb-off = {
+        description = "Turn all OpenRGB devices off at boot";
+        after = [ "openrgb.service" ];
+        wants = [ "openrgb.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;                   # stays "active"; run again with: systemctl restart openrgb-off
+          ExecStart = lib.escapeShellArgs [
+            (lib.getExe config.services.hardware.openrgb.package)
+            "--noautoconnect"                       # detect and set the devices directly, do not join the server
+            "--device" "0" "--mode" "Direct" "--color" "000000"   # DRAM stick 1 (black)
+            "--device" "1" "--mode" "Direct" "--color" "000000"   # DRAM stick 2 (black)
+            "--device" "2" "--mode" "Direct" "--color" "000000"   # DRAM stick 3 (black)
+            "--device" "3" "--mode" "Direct" "--color" "000000"   # DRAM stick 4 (black)
+            "--device" "4" "--mode" "Off"                         # ASRock B550M Pro4 mainboard (its Off mode)
+          ];
+        };
+      };
     })
   ];
 }

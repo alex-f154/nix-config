@@ -30,11 +30,12 @@
 
     # Remove Plasma default apps that are not needed (add a package here to drop it)
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
-      elisa              # music player (Spotify / VLC instead)
+      elisa              # music player (Spotify / Dragon instead)
       khelpcenter        # offline help
       discover           # app store; apps come from this repo
       qrca               # QR code scanner
       plasma-keyboard    # on-screen touch keyboard
+      dolphin            # file manager (Luciole instead, see modules/home/luciole.nix)
     ];
     programs.kde-pim.enable = false;   # KMail, Kontact, Merkuro, Akonadi
     services.orca.enable = false;      # screen reader
@@ -43,7 +44,7 @@
     programs.partition-manager.enable = true;   # replaces Windows "Disk Management"
     programs.kdeconnect.enable = true;          # replaces Unified Remote, opens firewall ports
 
-    # fonts close to Segoe UI + good fallbacks
-    fonts.packages = with pkgs; [ inter noto-fonts noto-fonts-color-emoji jetbrains-mono ];
+    # fonts close to Segoe UI + good fallbacks; GoMono Nerd Font is the UI font (set in theme.nix)
+    fonts.packages = with pkgs; [ inter noto-fonts noto-fonts-color-emoji jetbrains-mono nerd-fonts.go-mono ];
   };
 }

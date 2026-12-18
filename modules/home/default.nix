@@ -11,8 +11,9 @@
     ./shell.nix          # terminal basics
     ./power.nix          # sleep, screen, power button
     ./windows-boot.nix   # start menu entry: restart once into Windows
-    ./dolphin.nix        # file manager like Explorer
+    ./luciole.nix        # file manager like Explorer (replaces Dolphin)
     ./autostart.nix      # apps that start at login
     ./window-rules.nix   # windows reopen at the position they were closed
+    ./nebula-fetch.nix   # nebula-fetch: fastfetch with a spinning ASCII planet (task_021)
   ];
 }

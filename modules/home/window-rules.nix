@@ -16,7 +16,7 @@ let
   apps = {
     "Firefox"              = "(?i)firefox";
     "kitty"                = "(?i)kitty";
-    "Dolphin"              = "(?i)dolphin";
+    "Luciole"              = "(?i)^dev\\.noctalia\\.luciole$";   # exact: not the file picker window
     "Kate"                 = "(?i)kate$";
     "Ark"                  = "(?i)(^|\\.)ark$";
     "System Settings"      = "(?i)systemsettings";
@@ -30,7 +30,6 @@ let
     "Proton VPN"           = "(?i)protonvpn";
     "FileZilla"            = "(?i)filezilla";
     "HandBrake"            = "(?i)handbrake";
-    "VLC"                  = "(?i)vlc";
     "qBittorrent"          = "(?i)qbittorrent";
     "Mission Center"       = "(?i)missioncenter";
     "KSystemLog"           = "(?i)ksystemlog";
@@ -43,7 +42,7 @@ let
   };
 
   names = builtins.attrNames apps;   # sorted, so the order in the rules list is stable
-  # stable group id per app, e.g. "remember-dolphin": KWin keeps the saved position in this group,
+  # stable group id per app, e.g. "remember-luciole": KWin keeps the saved position in this group,
   # so the id must not depend on the app's position in the list
   idOf = name: "remember-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
 

@@ -14,6 +14,9 @@ let
   discordIcon = pkgs.runCommand "discord-icon.png" { } ''
     cp ${pkgs.discord}/share/icons/hicolor/256x256/apps/discord.png $out
   '';
+  # Kitty logo from the repo (assets/icons/kitty.png); "${...}" copies it into the Nix store,
+  # so it also works on a machine where the flake source is not at the same path
+  kittyIcon = "${../../assets/icons/kitty.png}";
 in
 {
   options.my.theme = {
@@ -81,8 +84,25 @@ in
     };
 
     programs.plasma.fonts.general = {
-      family = "Inter";        # closest free match to Segoe UI
+      family = "GoMono Nerd Font";  # font from the mokyu setup (OTW); installed in modules/nixos/plasma.nix
       pointSize = 10;
+    };
+
+    # rofi is the Win+R launcher (hotkey in shortcuts.nix, started with "rofi -show combi").
+    # Home Manager writes ~/.config/rofi/config.rasi; the old hand-made file is kept as *.hm-backup.
+    programs.rofi = {
+      enable = true;                        # installs rofi too
+      theme = "gruvbox-dark";              # built-in theme; browse others with rofi-theme-selector
+      settings = {
+        modi = "combi,drun,run";           # modes: combined list, installed apps, commands in PATH
+        combi-modi = "drun,run";           # the Win+R list: apps first, then typed commands
+        show-icons = true;                 # app icons in the list (Fluent icon theme)
+        cache-dir = "${config.xdg.cacheHome}/rofi";  # cache under ~/.cache/rofi
+        matching = "fuzzy";                # typed letters only need to appear in order: "ffx" finds Firefox
+        sort = true;                       # sort the list by how well each entry matches
+        sorting-method = "fzf";            # fzf-style scoring for the sort above
+        drun-match-fields = "name,generic,keywords";  # app search looks at name, generic name and keywords
+      };
     };
 
     # Vesktop shows the official Discord logo in the taskbar and app launcher.
@@ -99,5 +119,36 @@ in
       mimeType = [ "x-scheme-handler/discord" ];
       settings.StartupWMClass = "Vesktop";           # window class of Vesktop
     };
+
+    # Kitty shows the Kitty logo from assets/icons in the taskbar, the launcher and for Ctrl+Alt+T.
+    # Own copy of kitty's desktop entry with the same file name, so the taskbar pin ("kitty" in
+    # plasma-layout.nix) and the shortcut (shortcuts.nix) still match. Only the icon differs.
+    xdg.desktopEntries.kitty = {
+      name = "kitty";
+      genericName = "Terminal emulator";
+      comment = "Fast, feature-rich, GPU based terminal";
+      exec = "kitty";
+      icon = kittyIcon;                              # the look change
+      categories = [ "System" "TerminalEmulator" ];
+      settings = {
+        TryExec = "kitty";                           # the entry is hidden if kitty is not installed
+        StartupNotify = "true";                      # busy cursor while kitty starts
+        X-TerminalArgExec = "--";                    # how other apps pass a command to kitty
+        X-TerminalArgTitle = "--title";
+        X-TerminalArgAppId = "--class";
+        X-TerminalArgDir = "--working-directory";
+        X-TerminalArgHold = "--hold";
+      };
+    };
+
+    # Vesktop (Vencord) reads this Quick CSS file at start-up: the whole Discord UI uses the desktop font.
+    # The file is a read-only link into the Nix store, so the Quick CSS editor in Vesktop cannot save to it;
+    # change the CSS here and run `just switch` instead.
+    xdg.configFile."vesktop/settings/quickCss.css".text = ''
+      /* GoMono Nerd Font for all Vesktop text (same font as the desktop) */
+      * {
+        font-family: "GoMono Nerd Font", sans-serif !important;   /* !important: Discord sets its own font per element */
+      }
+    '';
   };
 }
