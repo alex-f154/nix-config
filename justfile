@@ -43,3 +43,11 @@ clean:
 reboot-windows:
     sudo efibootmgr --bootnext $(efibootmgr | grep -i "Windows Boot Manager" | head -1 | sed 's/^Boot\([0-9A-F]*\).*/\1/')
     sudo systemctl reboot
+
+# dump this machine's current KDE settings as Nix (plasma-manager rc2nix) into docs/kde-dump/<host>.nix,
+# so hand-made tweaks can be compared between hosts and moved into the config
+dump-kde:
+    mkdir -p docs/kde-dump
+    nix run github:nix-community/plasma-manager#rc2nix > docs/kde-dump/{{host}}.nix   # all KDE rc files as Nix
+    cp ~/.config/plasma-org.kde.plasma.desktop-appletsrc docs/kde-dump/{{host}}-appletsrc   # panels and widgets (not covered by rc2nix)
+    @echo "Written to docs/kde-dump/ - review it, then commit and push"
