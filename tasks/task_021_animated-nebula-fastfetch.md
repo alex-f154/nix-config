@@ -32,7 +32,11 @@ Out of scope: other hosts' symbols (Vital, Zenith, vm-nebula, solar), the final 
 - 2026-12-18 [user] Feedback: the wait before the prompt feels very long; the planet has no colours.
 - 2026-12-18 [claude] Colours added in `assets/nebula/render.awk`: violet-pink nebula palette, hot white glints, pink ring, twinkling stars (256-colour codes, width still 40). Measured: `nebula-fetch` returns in about 0.2 s when the terminal answers the cursor query, so the delay is not in the script itself; cause not yet found. Added `NEBULA_ANIMATE=0` (one still frame) to compare with and without the animation. Files: `assets/nebula/render.awk`, `modules/home/nebula-fetch.nix`. `just check` passes, `nix build` passes ShellCheck.
 
+- 2026-12-18 [user] `just switch` ran; the colours show. Screenshot: no prompt, Ctrl+C needed before typing.
+- 2026-12-18 [claude] Cause found in the screenshot: the planet (12 rows) is taller than the info text (about 10 rows). Its last rows drew over the prompt line, so the prompt was never visible and the cursor jumped. Fix: `nebula-fetch` adds empty lines until the info block is as tall as the planet, so the prompt comes below it. Files: `modules/home/nebula-fetch.nix`. `just check` passes, `nix build` passes, pty test: planet rows 18 to 29, prompt row 30. Not yet confirmed on screen.
+
 ## Open follow-ups
+- [ ] Confirm on screen after `just switch`: prompt visible, typing works without Ctrl+C.
 - [ ] Measure the start: `time bash -ic exit` vs. `time NEBULA_ANIMATE=0 bash -ic exit` in a new Kitty window.
 - [ ] `just switch`, then open a new Kitty window: does the planet turn on the left, the text sit right of it (`textIndent = 42`, `width = 40` in `nebula-fetch.nix`), and does typing still work?
 - [ ] Check the speed (0.1 s per frame, one turn is 6 s) and the look of the haze (`render.awk`: `haze`, `shade`, `tilt`).
