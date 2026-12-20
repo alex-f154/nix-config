@@ -76,6 +76,6 @@ Open detail: the screenshots do not show which tool sends the Discord and media 
 - [x] Configure the keys, test each key once, then run `just check` (2026-12-20).
 - [ ] Later, not part of this ticket: name the "Headset" and "IEM" outputs. "soundcore Q20i" is the assumed Headset in `scripts/streamdeck-output-cycle.sh`; the IEM is not connected.
 - [ ] Later, not part of this ticket: "Discord stream" key has an icon but no action (Go Live has no keybind in Discord).
-- [ ] Later, not part of this ticket: remove the StreamController Discord plugin from the Store if it is not used (it errors at every start).
+- [x] Remove the StreamController Discord plugin (2026-12-20, removed by the user; no page references it).
 - Note: when adding a key by hand in the page JSON, give its state `"image-control-action": 0`, or action icons stay blank.
 - Note: the plugin symlink and the pages live outside the repo. A new machine needs `ln -s <repo>/streamdeck/plugin/dev_lexo_StateKeys ~/.var/app/com.core447.StreamController/data/plugins/` and the pages.
