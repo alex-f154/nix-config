@@ -3,9 +3,9 @@
 # Everything else on the disk (Windows!) stays untouched.
 #
 # Usage (from the live USB, inside the cloned repo's parent folder):
-#   sudo nixos-desktop/scripts/install.sh <host> <partition-to-replace>...
+#   sudo nix-config/scripts/install.sh <host> <partition-to-replace>...
 # Example:
-#   sudo nixos-desktop/scripts/install.sh solar /dev/nvme0n1p5 /dev/nvme0n1p6
+#   sudo nix-config/scripts/install.sh solar /dev/nvme0n1p5 /dev/nvme0n1p6
 set -euo pipefail
 
 host=${1:?host name missing (e.g. solar)}; shift
@@ -73,8 +73,8 @@ mkdir -p /mnt/boot && mount -o umask=077 "$boot" /mnt/boot
 
 # 4. copy repo into the future home and add the real hardware scan
 mkdir -p /mnt/home/lexo
-cp -a "$repo" /mnt/home/lexo/nixos-desktop
-cfg=/mnt/home/lexo/nixos-desktop
+cp -a "$repo" /mnt/home/lexo/nix-config
+cfg=/mnt/home/lexo/nix-config
 nixos-generate-config --root /mnt --show-hardware-config > "$cfg/hosts/$host/hardware-configuration.nix"
 git -C "$cfg" add -A
 

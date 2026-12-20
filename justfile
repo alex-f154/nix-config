@@ -1,4 +1,4 @@
-# Usage: just <recipe>   (run inside ~/nixos-desktop)
+# Usage: just <recipe>   (run inside ~/nix-config)
 
 host := `hostname`   # current machine name
 

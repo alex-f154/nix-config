@@ -1,4 +1,4 @@
-# nixos-desktop
+# nix-config
 
 NixOS desktop config for all my machines: KDE Plasma 6 in Windows 11 style, Flake + Home Manager + plasma-manager.
 

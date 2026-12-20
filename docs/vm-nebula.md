@@ -50,8 +50,8 @@ sudo mkdir -p /mnt/boot && sudo mount -o umask=077 /dev/disk/by-label/BOOT /mnt/
 # log in to GitHub (private repo), then clone into the future home folder
 nix --extra-experimental-features 'nix-command flakes' run nixpkgs#gh -- auth login
 sudo mkdir -p /mnt/home/lexo && sudo chown nixos /mnt/home/lexo
-nix --extra-experimental-features 'nix-command flakes' run nixpkgs#gh -- repo clone alex-f154/nixos-desktop /mnt/home/lexo/nixos-desktop
-cd /mnt/home/lexo/nixos-desktop
+nix --extra-experimental-features 'nix-command flakes' run nixpkgs#gh -- repo clone alex-f154/nix-config /mnt/home/lexo/nix-config
+cd /mnt/home/lexo/nix-config
 # replace the placeholder with the real hardware scan of this VM
 sudo nixos-generate-config --root /mnt --show-hardware-config > hosts/vm-nebula/hardware-configuration.nix
 git add -A

@@ -1,5 +1,5 @@
 """
-State Keys - local StreamController plugin (nixos-desktop repo, task_010).
+State Keys - local StreamController plugin (nix-config repo, task_010).
 
 One action, "State Command": a key press runs a command on the host, and once a
 second a status command picks the key icon (for example a mic with or without a
