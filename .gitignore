@@ -4,3 +4,5 @@ result-*
 # never commit unencrypted secrets or private keys
 *.key
 keys.txt
+# Python bytecode (StreamController plugin in streamdeck/plugin)
+__pycache__/

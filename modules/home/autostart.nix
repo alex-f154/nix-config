@@ -27,10 +27,10 @@ in
       default = true;
       description = "Start Bitwarden in the tray at login.";   # password manager
     };
-    vesktop = lib.mkOption {
+    discord = lib.mkOption {
       type = lib.types.bool;
       default = true;
-      description = "Start Vesktop (Discord) with its window open at login.";
+      description = "Start Discord with its window open at login.";
     };
     spotify = lib.mkOption {
       type = lib.types.bool;
@@ -51,7 +51,7 @@ in
 
   config.xdg.configFile = lib.mkMerge [
     (lib.mkIf cfg.bitwarden (autostart "bitwarden" "Bitwarden" "${pkgs.bitwarden-desktop}/bin/bitwarden --autostart"))
-    (lib.mkIf cfg.vesktop (autostart "vesktop" "Vesktop" "${pkgs.vesktop}/bin/vesktop"))   # window opens directly, no --start-minimized
+    (lib.mkIf cfg.discord (autostart "discord" "Discord" "${pkgs.discord}/bin/discord"))   # window opens directly, no --start-minimized
     (lib.mkIf cfg.spotify (autostart "spotify" "Spotify" "${pkgs.spotify}/bin/spotify"))
     (lib.mkIf cfg.sonora (autostart "sonora" "Sonora" "${pkgs.flatpak}/bin/flatpak run io.github.nolight132.sonora"))   # Flatpak, so started via flatpak run
     (lib.mkIf cfg.trayscale (autostart "trayscale" "Trayscale" "${pkgs.trayscale}/bin/trayscale --hide-window"))

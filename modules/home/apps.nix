@@ -1,7 +1,7 @@
 # Programs from the Windows inventory (GUI first)
 { pkgs, lib, ... }:
 let
-  # file types that opened with VLC / micro before Home Manager took over ~/.config/mimeapps.list
+  # file types that opened with VLC / micro before Home Manager took over ~/.config/mimeapps.list (text now opens in Kate)
   # audio also goes to Dragon Player; VLC was removed
   audioTypes = [
     "audio/aac" "audio/mp4" "audio/mpeg" "audio/mpegurl" "audio/ogg" "audio/vnd.rn-realaudio"
@@ -18,7 +18,8 @@ let
     "video/x-flv" "video/x-m4v" "video/x-matroska" "video/x-mpeg2" "video/x-ms-asf" "video/x-ms-wmv"
     "video/x-ms-wmx" "video/x-msvideo" "video/x-ogm" "video/x-ogm+ogg" "video/x-theora" "video/x-theora+ogg"
   ];
-  microTypes = [
+  # text files open in Kate (GUI); micro stays the terminal $EDITOR
+  textTypes = [
     "application/json" "application/x-docbook+xml" "application/x-yaml"
     "text/markdown" "text/plain" "text/x-cmake"
   ];
@@ -36,7 +37,7 @@ in
     filezilla
     # internet and communication
     firefox
-    vesktop # discord
+    discord # official Discord client (replaces Vesktop, task_029)
     zapfast # fast native WhatsApp client
     bitwarden-desktop
     nextcloud-client
@@ -50,7 +51,7 @@ in
     kdePackages.dragon # video and audio player (KDE), default for media files
     spotify
     # devices and streaming
-    streamcontroller # streamdeck
+    # StreamController is the Flatpak (modules/home/flatpak.nix): the nixpkgs build grabs the deck over libusb and crashes
     uxplay # airplay
     rpi-imager
     # dev and CLI tool
@@ -73,11 +74,11 @@ in
   xdg.mimeApps = let
     handlers =
       lib.genAttrs (videoTypes ++ audioTypes) (_: "org.kde.dragonplayer.desktop")
-      // lib.genAttrs microTypes (_: "micro.desktop")
+      // lib.genAttrs textTypes (_: "org.kde.kate.desktop")
       // {
         "x-scheme-handler/bitwarden" = "bitwarden.desktop";
         "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
-        "x-scheme-handler/discord" = "vesktop.desktop";
+        "x-scheme-handler/discord" = "discord.desktop";
         "x-scheme-handler/ssh" = [ "kitty-open.desktop" "Termius.desktop" ];
         "x-scheme-handler/termius" = "Termius.desktop";
       };

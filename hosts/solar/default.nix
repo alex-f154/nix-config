@@ -22,7 +22,7 @@
 
   # login autostart: Bitwarden and Trayscale stay on, Discord and Sonora are not started here
   home-manager.users.lexo.my.autostart = {
-    vesktop = false;   # no Discord autostart on the laptop
+    discord = false;   # no Discord autostart on the laptop
     sonora = false;    # no Sonora autostart on the laptop
   };
 

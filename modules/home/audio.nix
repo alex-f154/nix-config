@@ -10,18 +10,23 @@
   # The exported preset, installed where EasyEffects looks for input presets.
   xdg.dataFile."easyeffects/input/mic.json".source = ./easyeffects/mic.json;
 
+  # Only the systemd unit above starts EasyEffects. Its own "Autostart on login"
+  # adds a second .desktop autostart that races the unit at login (both exit, task_028).
+  programs.plasma.configFile."easyeffects/db/easyeffectsrc".Window.autostartOnLogin = false;
+
   # Make the EasyEffects output the default microphone once EasyEffects is up.
   systemd.user.services.easyeffects-default-source = {
     Unit = {
       Description = "Set EasyEffects source as default microphone";
-      After = [ "easyeffects.service" ];
-      Wants = [ "easyeffects.service" ];
+      After = [ "easyeffects.service" ];   # run after EasyEffects has started
+      PartOf = [ "easyeffects.service" ];  # re-run when EasyEffects restarts
     };
     Service = {
-      Type = "oneshot";            # run once per login
+      Type = "oneshot";            # run once per EasyEffects start
       RemainAfterExit = true;
       ExecStart = "${pkgs.pipewire}/bin/pw-metadata -n default 0 default.configured.audio.source '{\"name\":\"easyeffects_source\"}' Spa:String:JSON";
     };
-    Install.WantedBy = [ "graphical-session.target" ];  # start with the desktop session
+    # Pulled in by EasyEffects, not by graphical-session.target: that caused an ordering cycle.
+    Install.WantedBy = [ "easyeffects.service" ];
   };
 }

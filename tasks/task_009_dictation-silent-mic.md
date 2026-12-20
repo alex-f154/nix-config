@@ -1,7 +1,7 @@
 # task_009: Dictation (Meta+H) outputs only [MUSIK]
 
 **Status:** in progress: the EasyEffects input is set to the USB condenser mic. Still open: `just switch` and a speech test of Meta+H.
-**Created:** 2026-12-17 | **Updated:** 2026-12-17 | **Owner:** claude
+**Created:** 2026-12-17 | **Updated:** 2026-12-18 | **Owner:** claude
 **TODO item:** none
 
 ## Current state
@@ -31,6 +31,8 @@
 - 2026-12-17 [claude] `just switch` not run (needs sudo). Meta+H is therefore not verified end to end.
 - 2026-12-17 [user] Fixed the input in EasyEffects: Menu > Preferences > PipeWire > General > Device Management: "Use default input" off, Name "USB Condenser Microphone Mono". [claude] Checked: `pw-link -l` shows the USB mic feeding `ee_sie_rnnoise`, and `easyeffects_source` now has signal (peak 29908, rms 1448). Ticket status changed to `in progress`.
 - 2026-12-17 [user] Reports that EasyEffects applies to every mic input, also the capture card's. [claude] Checked with `pw-link -l`: only the C8 capture card feeds the chain. The USB condenser mic is not linked, in any state tested. No autoload presets exist (`~/.local/share/easyeffects/autoload` is empty).
+- 2026-12-18 [claude] Meta+H "nothing happens" was Plasma's Do Not Disturb: the notification service reported `Inhibited = true`, so `dictate` notifications were hidden. Test notifications with the same `notify-send` binary were sent; a critical-urgency one showed, normal ones did not. [user] Turned off "Nicht stören" in the tray; notifications show now. Files: none (runtime state only). `dictate` was not changed.
+- 2026-12-18 [user] Meta+H with speech works end to end ("geht, passt"). [claude] `just check` currently fails, not because of this ticket: `modules/home/umbriel.nix` is not tracked by git (needs `git add -N`). Status stays `in progress` until `just check` passes. Files: `tasks/task_009_dictation-silent-mic.md`.
 
 ## Open follow-ups
 - [ ] Open EasyEffects, set the input device to "USB Condenser Microphone" in the GUI, and check that `pw-link -l` shows `alsa_input.usb-DCMT…` feeding `ee_sie_rnnoise`.

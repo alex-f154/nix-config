@@ -41,7 +41,7 @@
         "gate#0": {
             "attack": 20.0,
             "bypass": false,
-            "curve-threshold": -47.0,
+            "curve-threshold": -42.0,
             "curve-zone": -6.0,
             "dry": -80.01,
             "hpf-frequency": 10.0,
@@ -115,7 +115,7 @@
             "output-gain": 0.0,
             "release": 20.0,
             "use-standard-model": true,
-            "vad-thres": 70.0,
+            "vad-thres": 80.0,
             "wet": 0.0
         }
     }

@@ -9,6 +9,11 @@
   my.autoLogin.enable = true;          # boot straight into the desktop
   my.virtualisation.enable = true;     # virt-manager instead of Hyper-V
 
+  # Wake-on-LAN on the onboard Realtek NIC (r8169). Linux leaves WoL off by default,
+  # Windows' Realtek driver turned it on, so WoL only worked after a Windows shutdown.
+  networking.interfaces.enp5s0.wakeOnLan.enable = true;  # udev .link: WakeOnLan=magic on every boot
+  networking.networkmanager.settings.connection."ethernet.wake-on-lan" = "magic";  # NM must not reset it
+
   # Windows data disk (D:, NTFS HDD), read/write via the kernel ntfs3 driver
   fileSystems."/mnt/data" = {
     device = "/dev/disk/by-label/2TB\\x20Data";
@@ -24,7 +29,7 @@
 
   home-manager.users.lexo.my.fixedWindows = {
     Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
-    Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
+    Discord = { wmclass = "(?i)^discord$"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor (official Discord client, task_029)
   };
 
   # Friendly names for audio devices (shown in the Plasma volume applet).

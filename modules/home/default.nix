@@ -15,5 +15,7 @@
     ./autostart.nix      # apps that start at login
     ./window-rules.nix   # windows reopen at the position they were closed
     ./nebula-fetch.nix   # nebula-fetch: fastfetch with a spinning ASCII planet (task_021)
+    ./capture-card.nix   # capture card picture + audio, launcher (task_023)
+    ./umbriel.nix        # Umbriel session + Noctalia shell, vm-nebula only (task_025)
   ];
 }

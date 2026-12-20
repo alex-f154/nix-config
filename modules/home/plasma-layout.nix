@@ -80,7 +80,7 @@ in
               "kitty"                       # terminal (PowerShell)
               "firefox"
               "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
-              "vesktop"                     # Discord
+              "discord"                     # Discord (official client)
               "termius-app"
               "org.vinegarhq.Sober"         # Roblox
             ]
@@ -94,7 +94,10 @@ in
           };
         }
         "org.kde.plasma.panelspacer"    # push tray to the right
-        "org.kde.plasma.systemtray"     # volume, network, clipboard, Tailscale
+        {
+          # system tray (volume, network, clipboard, Tailscale); Bluetooth is always shown in the bar, not only when Plasma decides to
+          systemTray.items.shown = [ "org.kde.plasma.bluetooth" ];
+        }
         {
           digitalClock = {                       # clock + date, e.g. 23:35 / 14.12.2026
             time.format = "24h";
