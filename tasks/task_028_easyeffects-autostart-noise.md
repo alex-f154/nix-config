@@ -23,6 +23,7 @@
 - 2026-12-20 [claude] Ticket opened. Found the double autostart race, the ordering cycle and the gate threshold below the room noise peaks (see Current state).
 - 2026-12-20 [claude] `autostartOnLogin=false` through `programs.plasma.configFile`; `easyeffects-default-source` is `WantedBy`/`PartOf` `easyeffects.service` instead of `graphical-session.target`. Preset: gate `curve-threshold` -47 → -42 dB, rnnoise `vad-thres` 70 → 80 %. Files: `modules/home/audio.nix`, `modules/home/easyeffects/mic.json`
 - 2026-12-20 [claude] `just check` passes, `just switch` applied, EasyEffects restarted through the unit. Checked: one `easyeffects --service-mode` process, both units active, `autostartOnLogin=false`, gate -42 / VAD 80 live, USB mic feeds the chain. EasyEffects did not remove its old `.desktop` file, so I deleted `~/.config/autostart/com.github.wwmm.easyeffects.desktop` by hand (runtime, not in the repo).
+- 2026-12-20 [user] Ran `just switch`. Login and call tests postponed; will come back to this ticket if problems show up.
 
 ## Open follow-ups
 - [ ] Log out and in: check that exactly one `easyeffects` process runs and `easyeffects-default-source.service` is active.
