@@ -29,7 +29,7 @@
 
   home-manager.users.lexo.my.fixedWindows = {
     Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
-    Discord = { wmclass = "(?i)^discord$"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor (official Discord client, task_029)
+    Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
   };
 
   # Friendly names for audio devices (shown in the Plasma volume applet).

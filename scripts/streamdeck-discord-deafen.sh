@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 # Stream Deck key: full mute for Discord (like "deafen"): mutes the default
-# microphone and all audio output streams of Discord; "off" unmutes both.
+# microphone and all audio output streams of Vesktop; "off" unmutes both.
 # Other apps (music, games) keep playing. The state lives in a flag file, so the
-# key does not depend on whether Discord is in a call right now.
+# key does not depend on whether Vesktop is in a call right now.
 # Used by the StreamController plugin dev_lexo_StateKeys on page 1, bottom middle.
 #   streamdeck-discord-deafen.sh [toggle]  flip the state (default)
 #   streamdeck-discord-deafen.sh on|off    set the state
 #   streamdeck-discord-deafen.sh status    print "deaf" or "on" (picks the key icon);
-#                                          while deaf it also mutes Discord streams
+#                                          while deaf it also mutes Vesktop streams
 #                                          that appeared since (joining a call later)
 set -euo pipefail
 
-# PipeWire application.name of the client whose streams are muted (override for tests).
-# Official Discord client: name not yet confirmed in a call (see tasks/task_029).
-app="${DEAFEN_APP:-discord}"
+# PipeWire application.name of the client whose streams are muted (override for tests)
+app="${DEAFEN_APP:-vesktop}"
 # Flag file: exists while the full mute is on (runtime dir, so it resets on logout)
 flag="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/streamdeck-deafened"
 

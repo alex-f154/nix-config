@@ -80,7 +80,7 @@ in
               "kitty"                       # terminal (PowerShell)
               "firefox"
               "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
-              "discord"                     # Discord (official client)
+              "vesktop"                     # Discord
               "termius-app"
               "org.vinegarhq.Sober"         # Roblox
             ]

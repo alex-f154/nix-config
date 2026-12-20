@@ -9,6 +9,11 @@ let
   # "#093824" -> "9,56,36" (format KDE uses in kdeglobals)
   hexToRgb = hex:
     lib.concatMapStringsSep "," (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [ 1 3 5 ];
+  # official Discord logo from the nixpkgs "discord" package; copied out so that only the PNG
+  # ends up in the closure, not the whole Discord client
+  discordIcon = pkgs.runCommand "discord-icon.png" { } ''
+    cp ${pkgs.discord}/share/icons/hicolor/256x256/apps/discord.png $out
+  '';
   # Kitty logo from the repo (assets/icons/kitty.png); "${...}" copies it into the Nix store,
   # so it also works on a machine where the flake source is not at the same path
   kittyIcon = "${../../assets/icons/kitty.png}";
@@ -116,6 +121,21 @@ in
       wallpaper.default.path = wallpaper;               # same wallpaper as the desktop
     };
 
+    # Vesktop shows the official Discord logo in the taskbar and app launcher.
+    # Own copy of the desktop entry in ~/.local/share/applications (it takes precedence over
+    # the package's file). Only the icon differs; Exec and StartupWMClass match the package,
+    # so the taskbar still links the window to this launcher.
+    xdg.desktopEntries.vesktop = {
+      name = "Vesktop";
+      genericName = "Internet Messenger";
+      comment = "Alternative Discord client with Vencord built-in";
+      exec = "${pkgs.vesktop}/bin/vesktop %U";
+      icon = "${discordIcon}";                       # the look change
+      categories = [ "Network" "InstantMessaging" "Chat" ];
+      mimeType = [ "x-scheme-handler/discord" ];
+      settings.StartupWMClass = "Vesktop";           # window class of Vesktop
+    };
+
     # Kitty shows the Kitty logo from assets/icons in the taskbar, the launcher and for Ctrl+Alt+T.
     # Own copy of kitty's desktop entry with the same file name, so the taskbar pin ("kitty" in
     # plasma-layout.nix) and the shortcut (shortcuts.nix) still match. Only the icon differs.
@@ -137,7 +157,14 @@ in
       };
     };
 
-    # No Discord font setting here: the official Discord client reads no Quick CSS (the Vencord
-    # font from task_018 went with Vesktop, see tasks/task_029). The logo comes from the package.
+    # Vesktop (Vencord) reads this Quick CSS file at start-up: the whole Discord UI uses the desktop font.
+    # The file is a read-only link into the Nix store, so the Quick CSS editor in Vesktop cannot save to it;
+    # change the CSS here and run `just switch` instead.
+    xdg.configFile."vesktop/settings/quickCss.css".text = ''
+      /* GoMono Nerd Font for all Vesktop text (same font as the desktop) */
+      * {
+        font-family: "GoMono Nerd Font", sans-serif !important;   /* !important: Discord sets its own font per element */
+      }
+    '';
   };
 }

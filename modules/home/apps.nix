@@ -37,7 +37,7 @@ in
     filezilla
     # internet and communication
     firefox
-    discord # official Discord client (replaces Vesktop, task_029)
+    vesktop # discord
     zapfast # fast native WhatsApp client
     bitwarden-desktop
     nextcloud-client
@@ -78,7 +78,7 @@ in
       // {
         "x-scheme-handler/bitwarden" = "bitwarden.desktop";
         "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
-        "x-scheme-handler/discord" = "discord.desktop";
+        "x-scheme-handler/discord" = "vesktop.desktop";
         "x-scheme-handler/ssh" = [ "kitty-open.desktop" "Termius.desktop" ];
         "x-scheme-handler/termius" = "Termius.desktop";
       };

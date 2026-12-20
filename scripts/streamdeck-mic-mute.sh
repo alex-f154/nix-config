@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stream Deck key: mute or unmute the default microphone (system-wide, so it
-# works for Discord too, where the StreamController Discord plugin may not work).
+# works for Vesktop, which the StreamController Discord plugin does not support).
 # Used by the StreamController plugin dev_lexo_StateKeys on page 1, bottom right.
 #   streamdeck-mic-mute.sh [toggle]  flip the mute state (default)
 #   streamdeck-mic-mute.sh status    print "muted" or "on" (picks the key icon)
