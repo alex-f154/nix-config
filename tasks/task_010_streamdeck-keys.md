@@ -1,6 +1,6 @@
 # task_010: Customize the Stream Deck Mini keys
 
-**Status:** in progress: the key layout is known and the output script is tested; the StreamController plugins and pages are not installed yet (blocked: approval to install the plugins, see Open follow-ups)
+**Status:** done
 **Created:** 2026-12-17 | **Updated:** 2026-12-20 | **Owner:** both
 **TODO item:** Stage 4: Stream Deck (Mini, StreamController)
 
@@ -43,7 +43,7 @@ Open detail: the screenshots do not show which tool sends the Discord and media 
 ## Options
 1. **A: Configure in the StreamController GUI.** Pro: quick, the app checks the actions. Con: the layout is GUI state, not in the repo (same as task_009).
 2. **B: Write the layout as Nix (home-manager `xdg.configFile`).** Pro: reproducible on every machine, lives in the repo. Con: the settings format of this beta app has to be worked out from its source first, and a format change can break it.
-- **Decision:** _open_. The layout is decided (see Layout). The screenshots show the GUI is what the user uses, so the proposal is A now, B later only if the layout should follow the repo to other machines.
+- **Decision:** A. The pages live in StreamController's data folder (GUI state); the parts worth versioning (scripts, icons, the `dev_lexo_StateKeys` plugin) are in the repo. B only if the layout should follow the repo to other machines.
 
 ## Progress
 - 2026-12-17 [claude] Ticket opened. Checked the device, permissions and the installed app (see Current state). No config changed yet. Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`
@@ -60,20 +60,22 @@ Open detail: the screenshots do not show which tool sends the Discord and media 
 - 2026-12-20 [claude] User saw only the two static icons. Cause: `set_media` from an action is silently ignored unless the key state has `"image-control-action": 0` (the GUI adds it with the action; the hand-written pages did not). Added it to every key with an action on both pages (also fixes the Media keys on page 2). The plugin now only caches a state after the icon was really set (otherwise it retries next tick) and logs `StateKeys: key <key> -> <state>`. Verified in the log: Output `m60`, Discord `on`, Mic `on`; a live mic toggle showed `muted` then `on` within a second. Files: `streamdeck/plugin/dev_lexo_StateKeys/actions/StateCommand.py`, `tasks/task_010_streamdeck-keys.md`; outside the repo `Page1.json`, `Page2.json`
 - 2026-12-20 [claude] Discord mute key now targets the official Discord client (`DEAFEN_APP` default `discord`), see `tasks/task_029_discord-replaces-vesktop.md`. Files: `scripts/streamdeck-discord-deafen.sh`, `scripts/streamdeck-mic-mute.sh`, `tasks/task_010_streamdeck-keys.md`.
 - 2026-12-20 [claude] The Discord key (page 1, bottom middle) had been switched to the Discord plugin action `Deafen` during the task_029 test and stayed blank (plugin not connected: Discord not running, no developer-app client ID/secret). User chose the script: the key is back on `dev_lexo_StateKeys` with `streamdeck-discord-deafen.sh`, icon shows `on`. Page 2 got volume keys: bottom middle volume down, bottom right volume up (OS plugin RunCommand `wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-` / `5%+`, capped at 100 %), icons `streamdeck/icons/volume-down.svg`, `volume-up.svg`. Tested the command up and down (0.40 → 0.45 → 0.40). Files: `streamdeck/icons/volume-down.svg`, `streamdeck/icons/volume-up.svg`, `tasks/task_010_streamdeck-keys.md`, `TODO.md`; outside the repo `Page1.json`, `Page2.json`
+- 2026-12-20 [claude] User decision: both Discord keys send global keybinds, so people in Discord see mute and full mute (the scripts only made the user silent, Discord showed nothing). Page 1 bottom middle sends `Ctrl+Alt+Shift+H` (Discord: Toggle Deafen, headphones icon), bottom right `Ctrl+Alt+Shift+M` (Discord: Toggle Mute, mic icon), via OS plugin `EasyHotkey` (virtual keyboard `stream-controller-os-plugin`, works in the Flatpak: user has an ACL on `/dev/uinput`). Both combos are free in `~/.config/kglobalshortcutsrc` (`Ctrl+Alt+Shift+D` is taken by KZones). KDE passes key combinations with Ctrl/Alt/Meta to XWayland apps by default (`kwinrc [Xwayland] XwaylandEavesdrops`, default `Combinations` per `kwin.kcfg`), and nixpkgs Discord runs on XWayland (no `NIXOS_OZONE_WL` in the repo), so no KDE change is needed. Trade-off accepted: the two keys show fixed icons, no status (a keybind cannot read Discord's state). The scripts `streamdeck-mic-mute.sh` and `streamdeck-discord-deafen.sh` stay in the repo as a fallback but no key uses them now. Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`; outside the repo `Page1.json` (previous version in the session scratchpad)
+- 2026-12-20 [claude] The repo folder was renamed to `~/projects/nix-config` (remote `alex-f154/nix-config`). Rewrote the absolute paths in `Page1.json` and `Page2.json` (scripts, icons) from `nixos-desktop` to `nix-config`; the plugin symlink already pointed to the new path. All referenced paths exist, the Output key shows `m60` again. User confirmed the keys work ("hat gepasst"); ticket closed. `just check` passes. Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`; outside the repo `Page1.json`, `Page2.json`
 
 ## Open follow-ups
-- [ ] When adding a key by hand in the page JSON: give its state `"image-control-action": 0`, or action icons stay blank.
-- [ ] User: check the icons on the deck (size 0.75, adjust `icon_size` / `size` in the pages if needed) and press each key once.
-- [ ] The plugin symlink and the pages live outside the repo (option A). A new machine needs `ln -s <repo>/streamdeck/plugin/dev_lexo_StateKeys ~/.var/app/com.core447.StreamController/data/plugins/` and the pages.
-- [ ] User: test the Discord mute key during a Discord call (only the mic part could be tested without a call).
-- [ ] "Discord stream" key: no way with Vesktop (no RPC for Go Live, no global shortcuts under Wayland). Options: drop it, or switch to the official Discord app plus the plugin and a Discord developer app.
-- [ ] Remove the Discord plugin in the StreamController Store if Vesktop stays (it errors at every start).
+- [x] User: set "Toggle Mute" = `Ctrl+Alt+Shift+M` and "Toggle Deafen" = `Ctrl+Alt+Shift+H` in Discord and test them (2026-12-20, works).
+- [x] User: check the icons on the deck and press each key once (2026-12-20, works).
 - [x] User: replug the Stream Deck, restart the Flatpak and check that the Mini shows up (2026-12-20, detected).
-- [ ] User: `just switch`, so the Nix StreamController leaves the app menu and cannot write its autostart file again.
+- [x] User: `just switch`, so the Nix StreamController leaves the app menu (2026-12-20, `streamcontroller` is no longer on PATH).
 - [x] User: install the plugins OS, Deck and Media in StreamController's Store (2026-12-20, done).
-- [x] Declare the Flatpak in `modules/home/flatpak.nix` and remove `streamcontroller` from `modules/home/apps.nix` (2026-12-20; active after `just switch`).
-- [ ] Decide whether StreamController should start on login (the app added `~/.config/autostart/StreamController.desktop` itself).
-- [ ] User: name the "Headset" and "IEM" outputs. "soundcore Q20i" is the assumed Headset in `scripts/streamdeck-output-cycle.sh`; the IEM is not connected.
-- [x] Which app the Discord keys use: Vesktop (2026-12-20). Mute and mic mute run on scripts; Discord stream see above.
-- [ ] Decide: GUI config (A) or Nix config (B).
-- [ ] Configure the keys, test each key once, then run `just check`.
+- [x] Declare the Flatpak in `modules/home/flatpak.nix` and remove `streamcontroller` from `modules/home/apps.nix` (2026-12-20).
+- [x] Start on login: the Flatpak starts itself through `~/.config/autostart/com.core447.StreamController.desktop` (daemon mode); the Nix entry is gone (2026-12-20).
+- [x] Which app the Discord keys use: official Discord via keybinds (2026-12-20).
+- [x] Decide: GUI config (A) or Nix config (B): A (2026-12-20).
+- [x] Configure the keys, test each key once, then run `just check` (2026-12-20).
+- [ ] Later, not part of this ticket: name the "Headset" and "IEM" outputs. "soundcore Q20i" is the assumed Headset in `scripts/streamdeck-output-cycle.sh`; the IEM is not connected.
+- [ ] Later, not part of this ticket: "Discord stream" key has an icon but no action (Go Live has no keybind in Discord).
+- [ ] Later, not part of this ticket: remove the StreamController Discord plugin from the Store if it is not used (it errors at every start).
+- Note: when adding a key by hand in the page JSON, give its state `"image-control-action": 0`, or action icons stay blank.
+- Note: the plugin symlink and the pages live outside the repo. A new machine needs `ln -s <repo>/streamdeck/plugin/dev_lexo_StateKeys ~/.var/app/com.core447.StreamController/data/plugins/` and the pages.

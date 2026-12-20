@@ -30,11 +30,15 @@ Mark items with `[x]` when they are done and tested with `just check`.
 
 ## Stage 4: Stream Deck (Mini, StreamController)
 
-- [ ] Customize the 6 keys of the Stream Deck Mini (icon and action per key). Ticket: `tasks/task_010_streamdeck-keys.md` (in progress: layout known from the screenshots of 2026-12-18, the Headset and IEM output names are still open)
+- [x] Customize the 6 keys of the Stream Deck Mini (icon and action per key). Ticket: `tasks/task_010_streamdeck-keys.md` (done)
 
 ## Progress log
 
 Newest entries at the top. Each entry: date, what changed, files, follow-ups.
+
+- **2026-12-20**: Stream Deck done: user confirmed all keys work. StreamController pages moved to the renamed repo path `~/projects/nix-config` (scripts and icons). Ticket: `tasks/task_010_streamdeck-keys.md` (done). Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`. Follow-ups (later): name the Headset/IEM outputs, "Discord stream" key has no action, remove the unused Discord plugin.
+
+- **2026-12-20**: Stream Deck: the Discord mute and full-mute keys now send global keybinds (`Ctrl+Alt+Shift+M` = Toggle Mute, `Ctrl+Alt+Shift+H` = Toggle Deafen) through the OS plugin's EasyHotkey, so Discord itself mutes and others see it. Fixed mic and headphones icons (no status). No KDE change needed: XWayland gets Ctrl/Alt/Meta combos by default. Ticket: `tasks/task_010_streamdeck-keys.md` (in progress). Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`. Follow-ups: user sets the two keybinds in Discord and tests them with Discord unfocused.
 
 - **2026-12-20**: Discord is back to Vesktop. The official Discord client from nixpkgs (1.0.171) stops at start with "Cannot find module 'discord_desktop_core'": its `build_info.json` has no `localModulesRoot`, so the modules are never registered. Vesktop's autostart, fixed spot (bottom half of the portrait monitor), taskbar pin, link handler, Quick CSS font and Stream Deck mute script (`DEAFEN_APP` = `vesktop`) are restored. Ticket: `tasks/task_029_discord-replaces-vesktop.md` (done, reverted). Files: `modules/home/apps.nix`, `modules/home/autostart.nix`, `modules/home/plasma-layout.nix`, `modules/home/theme.nix`, `hosts/nebula/default.nix`, `hosts/solar/default.nix`, `scripts/streamdeck-discord-deafen.sh`, `scripts/streamdeck-mic-mute.sh`, `tasks/task_029_discord-replaces-vesktop.md`, `TODO.md`. Follow-ups: `just switch`, then start Vesktop from the launcher.
 
