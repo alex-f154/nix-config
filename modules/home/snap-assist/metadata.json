@@ -1,0 +1,25 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "lexo"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "After a window takes one half of the screen, offers the open windows for the other half",
+        "EnabledByDefault": false,
+        "Icon": "view-split-left-right",
+        "Id": "snapassist",
+        "License": "GPL-3.0+",
+        "Name": "Snap Assist",
+        "ServiceTypes": [
+            "KWin/Script"
+        ],
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "KPackageStructure": "KWin/Script",
+    "X-KDE-PluginKeyword": "snapassist"
+}
