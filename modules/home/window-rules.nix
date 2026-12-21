@@ -41,12 +41,14 @@ let
     "virt-manager"         = "(?i)virt-manager";
   };
 
-  names = builtins.attrNames apps;   # sorted, so the order in the rules list is stable
+  fixedNames = builtins.attrNames cfg;   # sorted as well
+
+  # an app with a fixed spot on this host gets no "Remember" rule here (the two would fight over the position)
+  names = builtins.filter (n: !(builtins.hasAttr n cfg)) (builtins.attrNames apps);   # sorted, so the order in the rules list is stable
   # stable group id per app, e.g. "remember-luciole": KWin keeps the saved position in this group,
   # so the id must not depend on the app's position in the list
   idOf = name: "remember-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
 
-  fixedNames = builtins.attrNames cfg;   # sorted as well
   fixedIdOf = name: "fixed-" + lib.toLower (builtins.replaceStrings [ " " ] [ "-" ] name);
 
   # Trayscale starts minimized; its own --hide-window flag only hides it on the first start
@@ -62,16 +64,24 @@ let
     let
       w = cfg.${name};
       id = fixedIdOf name;
-    in lib.concatStringsSep "\n" [
+      # size only when the entry sets it; otherwise KWin keeps the size it remembers
+      sizeLines = lib.optionals (w.width != null && w.height != null) [
+        (setKey id "size" "${toString w.width},${toString w.height}")
+        (setKey id "sizerule" "3")           # 3 = Apply initially, same as the position
+      ];
+      # minimized only when the entry asks for it
+      minimizedLines = lib.optionals w.minimized [
+        (setKey id "minimized" "true")
+        (setKey id "minimizerule" "3")       # 3 = Apply initially: minimized when the window opens, restorable afterwards
+      ];
+    in lib.concatStringsSep "\n" ([
       (setKey id "Description" "Fixed position: ${name}")
       (setKey id "types" "1")                # 1 = normal windows only
       (setKey id "wmclass" w.wmclass)
       (setKey id "wmclassmatch" "3")         # 3 = match the class with a regular expression
       (setKey id "position" "${toString w.x},${toString w.y}")
       (setKey id "positionrule" "3")         # 3 = Apply initially: placed when the window opens, free to move afterwards
-      (setKey id "size" "${toString w.width},${toString w.height}")
-      (setKey id "sizerule" "3")             # 3 = Apply initially, same as the position
-    ];
+    ] ++ sizeLines ++ minimizedLines);
 in
 {
   options.my.fixedWindows = lib.mkOption {
@@ -92,12 +102,19 @@ in
           description = "Top edge in the global layout.";
         };
         width = lib.mkOption {
-          type = lib.types.int;
-          description = "Width in px.";
+          type = lib.types.nullOr lib.types.int;
+          default = null;
+          description = "Width in px. null: no size rule, KWin keeps the size it remembers.";
         };
         height = lib.mkOption {
-          type = lib.types.int;
-          description = "Height in px.";
+          type = lib.types.nullOr lib.types.int;
+          default = null;
+          description = "Height in px. null: no size rule, KWin keeps the size it remembers.";
+        };
+        minimized = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Open minimized (still restorable from the taskbar). Applies to every window of the app, also new ones.";
         };
       };
     });

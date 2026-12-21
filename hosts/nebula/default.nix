@@ -30,6 +30,9 @@
   home-manager.users.lexo.my.fixedWindows = {
     Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
     Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
+    # Firefox: minimized on the main monitor (DP-3, top-left corner at 1080,339). Every Firefox window opens
+    # there minimized, also new ones; no size, so the remembered size stays. Re-check the spot if the monitors move.
+    Firefox = { wmclass = "(?i)firefox"; x = 1080; y = 339; minimized = true; };
   };
 
   # Friendly names for audio devices (shown in the Plasma volume applet).
