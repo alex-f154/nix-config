@@ -30,29 +30,6 @@ PlasmaCore.Dialog {
     visible: false
     outputOnly: true
 
-    // close the picker after 10 s without a choice
-    Timer {
-        id: timeout
-        interval: 10000
-        onTriggered: root.closePicker()
-    }
-
-    // a window's geometry changes while it moves and after KWin tiles it: check shortly after
-    Timer {
-        id: tileCheck
-        interval: 150
-        onTriggered: root.checkTile(root.pendingClient)
-    }
-
-    // watch windows that exist now and windows opened later
-    Connections {
-        target: Workspace
-
-        function onWindowAdded(client) {
-            root.watch(client);
-        }
-    }
-
     Component.onCompleted: {
         for (let i = 0; i < Workspace.stackingOrder.length; i++) {
             watch(Workspace.stackingOrder[i]);
@@ -155,6 +132,32 @@ PlasmaCore.Dialog {
         id: mainItem
         width: root.width
         height: root.height
+
+        // Timers and Connections are not Items: they must sit inside this Item, because the
+        // dialog's default child property only takes Items ("Cannot assign object of type Timer")
+
+        // close the picker after 10 s without a choice
+        Timer {
+            id: timeout
+            interval: 10000
+            onTriggered: root.closePicker()
+        }
+
+        // a window's geometry changes while it moves and after KWin tiles it: check shortly after
+        Timer {
+            id: tileCheck
+            interval: 150
+            onTriggered: root.checkTile(root.pendingClient)
+        }
+
+        // watch windows that exist now and windows opened later
+        Connections {
+            target: Workspace
+
+            function onWindowAdded(client) {
+                root.watch(client);
+            }
+        }
 
         // a click outside the list closes the picker
         MouseArea {

@@ -46,12 +46,14 @@ A small KWin script of our own: when a window is quick-tiled to one half (Meta+L
   - Screenshots with `spectacle -b -n -f -o <file>` and `Read` on the PNG were the only channel that showed the overlay state.
 - 2026-12-21 [claude] Side effect of the tests: the active windows were quick-tiled left/right through KGlobalAccel (`Window Quick Tile Left/Right`) several times. Window positions were changed on nebula.
 - 2026-12-21 [claude] Parked on the user's request ("vorerst liegen lassen"). The script is unloaded from the running KWin, so it cannot grab input while the overlay state is unknown. `just check` passes; no test code is left in the files.
+- 2026-12-21 [claude] Journal of the logouts shows `kwin_wayland: ... "Timer" to property of type "QQuickItem*"` at every KWin start (`main.qml:34`). Cause: the two `Timer`s and the `Connections` sat directly in the `PlasmaCore.Dialog`, whose default child property takes only Items. Moved them into `mainItem` (the Item inside the dialog). Checked by reading only: no QML linter is installed, so the load itself is not tested. Files: `modules/home/snap-assist/contents/ui/main.qml`
+- 2026-12-21 [claude] Script switched off in the config: `snapassistEnabled = false` in `modules/home/snap-assist.nix`, so the unfinished picker does not load at the next login. The package stays installed. Evaluated: `kwinrc` Plugins `snapassistEnabled` = false for nebula. Not applied yet (needs `just switch`). Files: `modules/home/snap-assist.nix`, `tasks/task_032_snap-assist.md`. Logout problems in `tasks/task_037_logout-login-reliability.md`.
 
 ## Open follow-ups
 - [x] `just check` passes
 - [x] `just switch` on nebula (done 2026-12-21, builds and activates; this was before the fixes)
 - [ ] Overlay renders (blocker): find why a `PlasmaCore.Dialog` from a KWin QML script is not drawn here. Next steps: compare the dialog setup with KZones line by line (its `show()` and `hide()` at `modules/home/kzones/main.qml` in the store copy), try `PlasmaCore.Dialog.Normal` instead of `OnScreenDisplay`, and check whether the KZones overlay itself draws when its shortcut is pressed.
-- [ ] Decide whether `snapassistEnabled` stays on. Until the overlay works, `kwinrc` loads the old version at the next login. It does nothing visible, but setting it to `false` in `modules/home/snap-assist.nix` is the clean state while parked.
+- [x] Decide whether `snapassistEnabled` stays on: decided off while parked (2026-12-21, `modules/home/snap-assist.nix`). Takes effect at the next `just switch`.
 - [ ] After the fix: `just switch`, re-login, snap a window to one half and take a screenshot to check the picker
 - [ ] Escape, click outside and the 10 s timeout close the picker without moving anything
 - [ ] No picker when the other half is already taken or no other window is open
