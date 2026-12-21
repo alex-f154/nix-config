@@ -2,7 +2,7 @@
 # Meta+D, Meta+Shift+S, Meta+V, Meta+. -> only the missing ones are added here.
 {
   programs.plasma.shortcuts = {
-    "services/org.kde.krunner.desktop"."_launch" = [ ];   # KRunner off: Win+R is rofi now (hotkey below)
+    "services/org.kde.krunner.desktop"."_launch" = "Meta+R";   # Win+R: KRunner, the Windows Run box (rofi removed, task_038)
     "services/systemsettings.desktop"."_launch" = "Meta+I";                    # Win+I
     "services/io.missioncenter.MissionCenter.desktop"."_launch" = "Ctrl+Shift+Esc";  # task manager
     "services/org.kde.konsole.desktop"."_launch" = [ ];                        # free Ctrl+Alt+T
@@ -25,13 +25,7 @@
     "kwin"."KZones: Move active window right" = [ ];
   };
 
-  # Win+R: rofi replaces KRunner. "combi" lists apps and typed commands; its look and
-  # modes are set in theme.nix (programs.rofi).
-  programs.plasma.hotkeys.commands.rofi-run = {
-    name = "Rofi run";
-    # no comma here: plasma-manager writes "key,default,comment" and KDE drops the hotkey if the comment has one
-    comment = "Run a command or start an app (Win+R)";
-    key = "Meta+R";
-    command = "rofi -show combi";
-  };
+  # rofi is gone (task_038): its command hotkey is cleared, so the Meta+R key is free for KRunner.
+  # The entry stays in the list only to remove the old key from the live kglobalshortcutsrc.
+  programs.plasma.shortcuts."plasma-manager-commands.desktop"."rofi-run" = [ ];
 }

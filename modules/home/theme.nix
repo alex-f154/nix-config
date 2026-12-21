@@ -77,6 +77,10 @@ in
       priority = 8;       # last: after the other plasma-manager scripts
     };
 
+    # window title bars: Breeze, the default decoration (follows the color scheme, light or dark).
+    # WhiteSur (Aurorae, task_034/035) was removed again: its title bars were clipped on screen (task_036).
+    programs.plasma.configFile.kwinrc."org.kde.kdecoration2".library = "org.kde.breeze";
+
     # custom accent color instead of "from wallpaper"
     programs.plasma.configFile.kdeglobals.General = {
       AccentColor = hexToRgb cfg.accent;
@@ -113,22 +117,6 @@ in
       };
     };
 
-    # rofi is the Win+R launcher (hotkey in shortcuts.nix, started with "rofi -show combi").
-    # Home Manager writes ~/.config/rofi/config.rasi; the old hand-made file is kept as *.hm-backup.
-    programs.rofi = {
-      enable = true;                        # installs rofi too
-      theme = "gruvbox-dark";              # built-in theme; browse others with rofi-theme-selector
-      settings = {
-        modi = "combi,drun,run";           # modes: combined list, installed apps, commands in PATH
-        combi-modi = "drun,run";           # the Win+R list: apps first, then typed commands
-        show-icons = true;                 # app icons in the list (Fluent icon theme)
-        cache-dir = "${config.xdg.cacheHome}/rofi";  # cache under ~/.cache/rofi
-        matching = "fuzzy";                # typed letters only need to appear in order: "ffx" finds Firefox
-        sort = true;                       # sort the list by how well each entry matches
-        sorting-method = "fzf";            # fzf-style scoring for the sort above
-        drun-match-fields = "name,generic,keywords";  # app search looks at name, generic name and keywords
-      };
-    };
 
     # Kitty colours: Catppuccin Mocha (theme file from the kitty-themes package).
     # Set here because colours belong to the look layer; shell.nix keeps the rest of Kitty.
