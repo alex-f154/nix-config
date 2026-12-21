@@ -41,7 +41,8 @@ Item {
     // number of rows: highest row number used
     function rowCount() {
         let rows = 1;
-        for (let i = 0; i < config.layouts.length; i++) {
+        // config.layouts is empty until main.qml has loaded the config: count nothing then
+        for (let i = 0; i < (config.layouts || []).length; i++) {
             rows = Math.max(rows, rowOf(i));
         }
         return rows;
@@ -51,7 +52,7 @@ Item {
     function columnCount() {
         const perRow = {};
         let widest = 0;
-        for (let i = 0; i < config.layouts.length; i++) {
+        for (let i = 0; i < (config.layouts || []).length; i++) {
             const row = rowOf(i);
             perRow[row] = (perRow[row] || 0) + 1;
             widest = Math.max(widest, perRow[row]);
