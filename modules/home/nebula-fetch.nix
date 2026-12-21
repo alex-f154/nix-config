@@ -12,8 +12,8 @@ let
                      # (the script stretches the picture to the real line count if the text changes)
   textIndent = 42;   # columns skipped so the info text starts right of the planet
 
-  # fonts for librsvg: the planet's characters use a monospace font
-  fontsConf = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
+  # fonts for librsvg: the planet's characters use JetBrains Mono Nerd Font Mono (the monospace font, see render.awk)
+  fontsConf = pkgs.makeFontsConf { fontDirectories = [ pkgs.nerd-fonts.jetbrains-mono pkgs.dejavu_fonts ]; };
 
   svgFrames = pkgs.runCommand "nebula-planet-svg" {
     nativeBuildInputs = [ pkgs.gawk ];

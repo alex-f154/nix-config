@@ -44,7 +44,20 @@
     programs.partition-manager.enable = true;   # replaces Windows "Disk Management"
     programs.kdeconnect.enable = true;          # replaces Unified Remote, opens firewall ports
 
-    # fonts close to Segoe UI + good fallbacks; GoMono Nerd Font is the UI font (set in theme.nix)
-    fonts.packages = with pkgs; [ inter noto-fonts noto-fonts-color-emoji jetbrains-mono nerd-fonts.go-mono ];
+    # fonts: JetBrains Mono Nerd Font for code and the terminal; SF Pro Display (UI) is not in nixpkgs,
+    # the Apple files are installed by hand into ~/.local/share/fonts (tasks/task_030_fonts-jetbrains-sf-pro.md).
+    # inter and noto stay as fallbacks for scripts and other apps.
+    fonts.packages = with pkgs; [ inter noto-fonts noto-fonts-color-emoji nerd-fonts.jetbrains-mono ];
+
+    # Fallback while SF Pro Display is not installed: the family name maps to Inter, the nearest free sans.
+    # "accept" adds Inter behind the real font, so once SF Pro is installed it is used first.
+    fonts.fontconfig.localConf = ''
+      <alias binding="same">
+        <family>SF Pro Display</family>
+        <accept><family>Inter</family></accept>
+      </alias>
+    '';
+    # generic monospace (apps that ask for "monospace") uses the same code font as the terminal
+    fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font Mono" "DejaVu Sans Mono" ];
   };
 }

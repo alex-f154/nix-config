@@ -83,9 +83,34 @@ in
       LastUsedCustomAccentColor = hexToRgb cfg.accent;
     };
 
-    programs.plasma.fonts.general = {
-      family = "GoMono Nerd Font";  # font from the mokyu setup (OTW); installed in modules/nixos/plasma.nix
-      pointSize = 10;
+    # Fonts: SF Pro Display for all UI text, JetBrains Mono Nerd Font for code and the terminal.
+    # SF Pro is not in nixpkgs: the Apple files are installed by hand (tasks/task_030_fonts-jetbrains-sf-pro.md).
+    # Until they are there, the fallback alias in modules/nixos/plasma.nix gives Inter.
+    programs.plasma.fonts = {
+      general = {
+        family = "SF Pro Display";   # UI text: desktop, dialogs, labels
+        pointSize = 10;
+      };
+      fixedWidth = {
+        family = "JetBrainsMono Nerd Font Mono";   # code and monospace text in Plasma apps (Kate)
+        pointSize = 10;                            # Plasma's default size for the fixed font
+      };
+      small = {
+        family = "SF Pro Display";            # captions under icons
+        pointSize = 8;                        # Plasma's default size for small text
+      };
+      toolbar = {
+        family = "SF Pro Display";            # toolbars
+        pointSize = 10;
+      };
+      menu = {
+        family = "SF Pro Display";            # menus
+        pointSize = 10;
+      };
+      windowTitle = {
+        family = "SF Pro Display";            # window title bars
+        pointSize = 10;
+      };
     };
 
     # rofi is the Win+R launcher (hotkey in shortcuts.nix, started with "rofi -show combi").
@@ -108,6 +133,8 @@ in
     # Kitty colours: Catppuccin Mocha (theme file from the kitty-themes package).
     # Set here because colours belong to the look layer; shell.nix keeps the rest of Kitty.
     programs.kitty.themeFile = "Catppuccin-Mocha";
+    # Terminal font: the Mono variant of JetBrains Mono Nerd Font (its icons take one cell, so columns line up).
+    programs.kitty.font = { name = "JetBrainsMono Nerd Font Mono"; size = 11; };   # size: unchanged from shell.nix
 
     # Noctalia shell (Umbriel session, see modules/home/umbriel.nix): the same look as the desktop.
     # Only written when programs.noctalia is enabled, so other hosts get no Noctalia config.
@@ -117,7 +144,7 @@ in
         source = "builtin";
         builtin = "Catppuccin";                         # bundled palette, same family as Kitty (Catppuccin Mocha)
       };
-      shell.font_family = "GoMono Nerd Font";            # same UI font as Plasma (fonts in modules/nixos/plasma.nix)
+      shell.font_family = "SF Pro Display";              # same UI font as Plasma (see the font block above)
       wallpaper.default.path = wallpaper;               # same wallpaper as the desktop
     };
 
@@ -161,9 +188,13 @@ in
     # The file is a read-only link into the Nix store, so the Quick CSS editor in Vesktop cannot save to it;
     # change the CSS here and run `just switch` instead.
     xdg.configFile."vesktop/settings/quickCss.css".text = ''
-      /* GoMono Nerd Font for all Vesktop text (same font as the desktop) */
+      /* SF Pro Display for all Vesktop text (same UI font as the desktop) */
       * {
-        font-family: "GoMono Nerd Font", sans-serif !important;   /* !important: Discord sets its own font per element */
+        font-family: "SF Pro Display", sans-serif !important;   /* !important: Discord sets its own font per element */
+      }
+      /* code blocks and inline code stay monospace, like the terminal */
+      code, pre {
+        font-family: "JetBrainsMono Nerd Font Mono", monospace !important;
       }
     '';
   };

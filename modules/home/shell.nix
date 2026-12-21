@@ -80,8 +80,7 @@
 
   # kitty as main terminal: GPU rendering, images (fastfetch logos), declarative ricing
   programs.kitty = {
-    enable = true;
-    font = { name = "JetBrains Mono"; size = 11; };
+    enable = true;                          # font is set in theme.nix (look layer)
     settings = {
       background_opacity = "0.92";          # slight see-through
       window_padding_width = 8;

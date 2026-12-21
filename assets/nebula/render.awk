@@ -88,7 +88,7 @@ BEGIN {
         if (ch != "") {
           x_px = col * cw + cw / 2
           y_px = row * chh + chh * 0.8
-          print "<text x=\"" x_px "\" y=\"" y_px "\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"" fs "\" fill=\"" c "\">" ch "</text>" > file
+          print "<text x=\"" x_px "\" y=\"" y_px "\" text-anchor=\"middle\" font-family=\"JetBrainsMono Nerd Font Mono\" font-size=\"" fs "\" fill=\"" c "\">" ch "</text>" > file
         }
       }
     }

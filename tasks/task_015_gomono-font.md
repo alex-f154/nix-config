@@ -1,7 +1,7 @@
 # task_015: Desktop font to GoMono Nerd Font
 
-**Status:** in progress
-**Created:** 2026-12-17 | **Updated:** 2026-12-17 | **Owner:** claude
+**Status:** done
+**Created:** 2026-12-17 | **Updated:** 2026-12-21 | **Owner:** claude
 **TODO item:** Stage 1: Look, "Change the font to GoMono Nerd Font" (`TODO.md`)
 
 ## Current state
@@ -21,7 +21,10 @@ Set the desktop font to GoMono Nerd Font. In scope: the Plasma general font (`mo
 ## Progress
 - 2026-12-17 [claude] Family name checked in the built package: `GoMono Nerd Font` (regular; `Mono` and `Propo` are the other variants). `programs.plasma.fonts.general.family` set in `modules/home/theme.nix`; `nerd-fonts.go-mono` added to `fonts.packages` in `modules/nixos/plasma.nix`. `just check` passes. Not applied yet. Files: `modules/home/theme.nix`, `modules/nixos/plasma.nix`, `tasks/task_015_gomono-font.md`, `TODO.md`
 
+- 2026-12-21 [claude] Superseded by `tasks/task_030_fonts-jetbrains-sf-pro.md`: GoMono is removed again. UI uses SF Pro Display, code and the terminal use JetBrains Mono Nerd Font. Files: `modules/home/theme.nix`, `modules/nixos/plasma.nix`. Nothing was applied on a machine, so nothing to undo there.
+
 ## Open follow-ups
-- [ ] Run `just switch`, log out and back in, check the font in menus, window titles and the desktop.
-- [ ] Decide whether kitty and the fixed-width font should also be GoMono (option B).
-- [ ] Mark the TODO item `[x]` after the switch is checked on screen.
+- [x] Superseded by task_030 (GoMono no longer used). The follow-ups below are moot.
+- [ ] Run `just switch`, log out and back in, check the font in menus, window titles and the desktop. (moot, see task_030)
+- [ ] Decide whether kitty and the fixed-width font should also be GoMono (option B). (moot, see task_030)
+- [ ] Mark the TODO item `[x]` after the switch is checked on screen. (moot, see task_030)

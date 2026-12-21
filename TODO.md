@@ -7,6 +7,7 @@ Mark items with `[x]` when they are done and tested with `just check`.
 
 - [ ] Change the color scheme (current one is not liked; decide which one). Kitty and fastfetch: Catppuccin Mocha, ticket `tasks/task_022_catppuccin-kitty-fastfetch.md` (in progress). Plasma still open.
 - [ ] Change the font to GoMono Nerd Font (nixpkgs: `nerd-fonts.go-mono`, checked and available). Ticket: `tasks/task_015_gomono-font.md`
+      Superseded by `tasks/task_030_fonts-jetbrains-sf-pro.md`: UI in SF Pro Display, code in JetBrains Mono Nerd Font.
       Reference video: https://www.youtube.com/watch?v=bN-cnzQJBkY
 - [ ] Optional, from the same setup: cursor from gnome-look 1503665, icon pack from KDE Store 1733286
       (check whether these match the current Fluent icons and breeze cursor)
@@ -35,6 +36,8 @@ Mark items with `[x]` when they are done and tested with `just check`.
 ## Progress log
 
 Newest entries at the top. Each entry: date, what changed, files, follow-ups.
+
+- **2026-12-21**: Fonts split: UI (Plasma, Noctalia, Discord) in SF Pro Display, terminal and code in JetBrains Mono Nerd Font (Mono variant). GoMono is gone. Fallback to Inter while SF Pro Display is not installed. Ticket: `tasks/task_030_fonts-jetbrains-sf-pro.md` (done). Files: `modules/home/theme.nix`, `modules/home/shell.nix`, `modules/nixos/plasma.nix`, `modules/home/nebula-fetch.nix`, `assets/nebula/render.awk`, `tasks/task_030_fonts-jetbrains-sf-pro.md`, `tasks/task_015_gomono-font.md`, `TODO.md`. `just check` passes. `just switch` applied on nebula; SF Pro Display installed from the user's zip into `~/.local/share/fonts/SF-Pro/` (not in the repo). Follow-ups: log out and in, check Plasma, Kitty, Kate, Noctalia and Discord on screen.
 
 - **2026-12-20**: Stream Deck done: user confirmed all keys work. StreamController pages moved to the renamed repo path `~/projects/nix-config` (scripts and icons). Ticket: `tasks/task_010_streamdeck-keys.md` (done). Files: `tasks/task_010_streamdeck-keys.md`, `TODO.md`. Follow-ups (later): name the Headset/IEM outputs, "Discord stream" key has no action, remove the unused Discord plugin.
 
