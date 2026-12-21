@@ -59,7 +59,7 @@ in
 
     panels = [{
       location = "top";       # taskbar at the top
-      height = 36;            # panel height in px; smaller = narrower, smaller task icons
+      height = 40;            # panel height in px; smaller = narrower, smaller task icons
       floating = false;       # true = "riced" floating panel
       screen = 0;             # main monitor only
       widgets = [
@@ -75,22 +75,24 @@ in
           # and the order of the icons stays fixed (manual sorting)
           name = "org.kde.plasma.taskmanager";
           config.General = {
-            launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") ([
-              "dev.noctalia.luciole"        # Explorer (Luciole file manager)
-              "kitty"                       # terminal (PowerShell)
-              "firefox"
-              "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
-              "vesktop"                     # Discord
-              "termius-app"
-              "org.vinegarhq.Sober"         # Roblox
-            ]
-            # pin only what this machine has installed
-            ++ lib.optional osConfig.my.gaming.enable "steam"
-            ++ lib.optional osConfig.my.virtualisation.enable "virt-manager"   # Hyper-V Manager
+            launchers = builtins.concatStringsSep "," (map (d: "applications:${d}.desktop") (
+              [
+                "systemsettings"              # System Settings (Win+I), first pin
+                "dev.noctalia.luciole"        # Explorer (Luciole file manager)
+                "kitty"                       # terminal (PowerShell)
+                "firefox"
+                "io.github.nolight132.sonora" # Sonora music player (replaces Spotify)
+                "vesktop"                     # Discord
+              ]
+              # pin only what this machine has installed
+              ++ lib.optional osConfig.my.gaming.enable "steam"
+              ++ [ "termius-app" ]
             ));
             groupingStrategy = 1;           # group by program: all windows of one app share one icon
             sortingStrategy = 1;            # manual: icons keep their place, new apps go to the end
             maxStripes = 1;                 # one row
+            taskMaxWidth = "Narrow";        # max width of a task button: Narrow (as set in the live bar)
+            highlightWindows = true;        # hovering a task highlights its window (as set in the live bar)
           };
         }
         "org.kde.plasma.panelspacer"    # push tray to the right
