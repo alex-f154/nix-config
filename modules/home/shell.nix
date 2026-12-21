@@ -16,6 +16,7 @@
       # word deletion: Ctrl+Backspace sends ^H (ble.sh default: one char); Alt+Backspace sends ESC DEL (ble.sh name M-C-?)
       # and Alt+Delete only copied the word by default, so they are bound to kill (delete + copy) instead
       [[ ''${BLE_VERSION-} ]] && { ble-bind -f 'C-h' 'delete-backward-cword'; ble-bind -f 'M-C-?' 'kill-backward-cword'; ble-bind -f 'M-delete' 'kill-forward-cword'; }
+      eval "$(starship init bash)"          # Starship prompt (programs.starship in this file); must run before ble-attach
       [[ ''${BLE_VERSION-} ]] && { ble-face -s auto_complete fg=242; ble-attach; }   # activate ble.sh (grey history suggestions while typing)
     '';
   };
@@ -83,8 +84,10 @@
     enable = true;                          # font is set in theme.nix (look layer)
     settings = {
       background_opacity = "0.92";          # slight see-through
-      window_padding_width = 8;
-      tab_bar_style = "powerline";          # tabs like Windows Terminal
+      window_padding_width = 8;             # inner padding of each window (px)
+      scrollback_lines = 5000;              # lines of history per window (kitty default: 2000)
+      # desktop notice when a command that ran longer than 5 s finishes, only while the window is hidden
+      notify_on_cmd_finish = "invisible 5.0 notify";
       confirm_os_window_close = 0;          # close without asking
       enable_audio_bell = false;
       # only the Splits layout: panes snap side by side or stacked, like Termius
@@ -111,6 +114,40 @@
       "alt+shift+up"     = "move_window up";
       "alt+shift+down"   = "move_window down";
       "ctrl+shift+e"     = "layout_action equalize";  # split sizes evenly again
+    };
+  };
+
+  # Starship prompt: one clean line with powerline-style segments in Catppuccin Mocha
+  programs.starship = {
+    enable = true;
+    enableBashIntegration = false;          # off: the init line is in programs.bash.initExtra, before ble-attach
+    settings = {
+      add_newline = false;                  # prompt on one line
+      palette = "mocha";
+      palettes.mocha = {
+        base = "#1e1e2e";
+        text = "#cdd6f4";
+        mauve = "#cba6f7";
+        surface0 = "#313244";
+        green = "#a6e3a1";
+        red = "#f38ba8";
+      };
+      # directory in a mauve pill, git branch in a dark pill, then the prompt character
+      format = "[](mauve)$directory[](mauve bg:surface0)$git_branch[](surface0) $character";
+      directory = {
+        style = "bg:mauve fg:base";
+        format = "[ $path ]($style)";
+        truncation_length = 3;              # show the last three folders
+      };
+      git_branch = {
+        symbol = "";                       # Nerd Font git branch icon
+        style = "bg:surface0 fg:text";
+        format = "[ $symbol$branch ]($style)";
+      };
+      character = {
+        success_symbol = "[❯](bold green)";
+        error_symbol = "[❯](bold red)";
+      };
     };
   };
 

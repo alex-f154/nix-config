@@ -135,6 +135,14 @@ in
     programs.kitty.themeFile = "Catppuccin-Mocha";
     # Terminal font: the Mono variant of JetBrains Mono Nerd Font (its icons take one cell, so columns line up).
     programs.kitty.font = { name = "JetBrainsMono Nerd Font Mono"; size = 11; };   # size: unchanged from shell.nix
+    programs.kitty.settings = {
+      cursor_trail = 1;                   # cursor leaves a short fading trail when it moves
+      cursor_trail_decay = "0.1 0.4";     # how fast the trail fades (fast end, slow end)
+      inactive_text_alpha = 0.85;         # text in unfocused panes is only slightly dimmer
+      tab_bar_edge = "top";                 # tab bar at the top
+      tab_bar_style = "separator";          # flat tabs with a thin line between them, no gradient
+      tab_separator = " │";                 # thin solid line (Kitty's default ┇ looks dashed)
+    };
 
     # Noctalia shell (Umbriel session, see modules/home/umbriel.nix): the same look as the desktop.
     # Only written when programs.noctalia is enabled, so other hosts get no Noctalia config.
