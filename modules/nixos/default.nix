@@ -12,6 +12,7 @@
     ./services.nix
     ./dictation.nix      # ydotool daemon for the Meta+H voice dictation
     ./virtualisation.nix
+    ./capture-card.nix   # virtual camera copy of the capture card, my.captureCard.enable (task_045)
     ./home-manager.nix
   ];
 }

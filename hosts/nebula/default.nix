@@ -8,6 +8,7 @@
   my.desktopServices.enable = true;
   my.autoLogin.enable = true;          # boot straight into the desktop
   my.virtualisation.enable = true;     # virt-manager instead of Hyper-V
+  my.captureCard.enable = true;        # virtual camera /dev/video10 for the capture card (OBS, Discord, mpv) (task_045)
 
   # Wake-on-LAN on the onboard Realtek NIC (r8169). Linux leaves WoL off by default,
   # Windows' Realtek driver turned it on, so WoL only worked after a Windows shutdown.
