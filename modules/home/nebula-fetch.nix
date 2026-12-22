@@ -8,7 +8,7 @@ let
   frameCount = 60;   # frames per full turn
   frameGap = 100;    # ms between frames: 60 * 100 ms = 6 s per turn
   width = 40;        # planet area in columns
-  height = 19;       # rows the planet is drawn in: the number of info lines in shell.nix, so it fills the block
+  height = 17;       # rows the planet is drawn in: the number of info lines in shell.nix, so it fills the block
                      # (the script stretches the picture to the real line count if the text changes)
   textIndent = 42;   # columns skipped so the info text starts right of the planet
 

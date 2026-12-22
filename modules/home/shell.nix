@@ -21,7 +21,7 @@
     '';
   };
 
-  # short fastfetch: small NixOS logo + only the essentials
+  # compact fastfetch: small NixOS logo, short values, one line per item, a section line per group
   programs.fastfetch = {
     enable = true;
     settings = {
@@ -39,28 +39,27 @@
           output = "#cdd6f4";    # values: text colour
         };
       };
-      # groups separated by empty lines ("break"); no battery, this is a desktop
+      # section lines: a custom line with a fixed width (38 columns), lavender (#b4befe)
+      # no battery, no packages line: this is a desktop and the package count is long
       modules = [
         "title"
-        "break"
-        { type = "os"; key = "OS"; }
-        { type = "kernel"; key = "Kernel"; }
+        { type = "custom"; format = "{#38;2;180;190;254}── System ────────────────────────────"; }   # 38 columns
+        { type = "os"; key = "OS"; format = "{name} {version}"; }   # e.g. NixOS 26.11 (Zokor)
+        { type = "kernel"; key = "Kernel"; format = "{release}"; }
         { type = "uptime"; key = "Uptime"; }
-        { type = "packages"; key = "Pkgs"; }
-        "break"
+        { type = "custom"; format = "{#38;2;180;190;254}── Desktop ───────────────────────────"; }   # 38 columns
         { type = "de"; key = "DE"; }           # KDE Plasma version
         { type = "wm"; key = "WM"; }
         { type = "shell"; key = "Shell"; }
         # fixed to kitty: this repo uses kitty everywhere, and nebula-fetch runs as a wrapper,
         # so fastfetch would otherwise report the wrapper as the terminal
         { type = "terminal"; key = "Term"; format = "kitty"; }
-        "break"
-        { type = "cpu"; key = "CPU"; }
-        { type = "gpu"; key = "GPU"; }
-        { type = "memory"; key = "RAM"; }
-        { type = "disk"; key = "Disk"; folders = "/"; }
-        { type = "disk"; key = "Data"; folders = "/mnt/data"; }   # Windows data disk
-        "break"
+        { type = "custom"; format = "{#38;2;180;190;254}── Hardware ──────────────────────────"; }   # 38 columns
+        { type = "cpu"; key = "CPU"; format = "{name}"; }
+        { type = "gpu"; key = "GPU"; format = "{name}"; }
+        { type = "memory"; key = "RAM"; format = "{used} / {total} ({percentage})"; }
+        { type = "disk"; key = "Disk"; folders = "/"; format = "{size-used} / {size-total} ({size-percentage})"; }
+        { type = "disk"; key = "Data"; folders = "/mnt/data"; format = "{size-used} / {size-total} ({size-percentage})"; }   # Windows data disk
         { type = "colors"; symbol = "circle"; }   # the 16 terminal colours as dots
       ];
     };
