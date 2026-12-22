@@ -108,6 +108,35 @@ in
         }
         "org.kde.plasma.showdesktop"    # "peek" button in the corner
       ];
+    }
+    {
+      # second taskbar on the portrait monitor (DP-2, left of the main): only the windows on this monitor, plus the clock
+      location = "top";       # same side as the main taskbar
+      height = 32;            # smaller than the main taskbar (40): the second monitor's bar was too big
+      floating = false;       # no floating panel, as the main one
+      screen = 1;             # second monitor (MSI portrait, DP-2); index 0 is the main monitor
+      widgets = [
+        {
+          # task manager: windows only, no pinned launchers; the same grouping, order and sizes as the main taskbar
+          name = "org.kde.plasma.taskmanager";
+          config.General = {
+            launchers = "";                 # no pins here, the main taskbar has them
+            showOnlyCurrentScreen = true;   # only windows on this monitor (Sonora, Discord), not the windows of the main monitor
+            groupingStrategy = 1;           # group by program: all windows of one app share one icon
+            sortingStrategy = 1;            # manual: icons keep their place, new apps go to the end
+            maxStripes = 1;                 # one row
+            taskMaxWidth = "Narrow";        # same task button width as the main taskbar
+            highlightWindows = true;        # hovering a task highlights its window
+          };
+        }
+        "org.kde.plasma.panelspacer"    # push the clock to the right
+        {
+          digitalClock = {                       # clock + date, same format as the main taskbar
+            time.format = "24h";
+            date.format.custom = "dd.MM.yyyy";
+          };
+        }
+      ];
     }];
 
     # Edge barrier: how hard the pointer must be pushed to cross into another monitor.
