@@ -33,6 +33,8 @@ BEGIN {
     file = sprintf("%s/frame-%02d.svg", outdir, f)
     print "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" W * cw "\" height=\"" H * chh "\">" > file
     for (row = 0; row < H; row++) {
+      # the last row stays empty in every frame: one blank line above the prompt (task_044)
+      if (row == H - 1) continue
       for (col = 0; col < W; col++) {
         ch = ""
         c = ""
