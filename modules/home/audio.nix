@@ -1,6 +1,6 @@
 # Mic chain like Voicemeeter: noise reduction, gate, compressor, limiter.
 # The preset was built in the EasyEffects GUI and exported to easyeffects/mic.json.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   services.easyeffects = {
     enable = true;                 # runs in the background, tray icon
@@ -29,4 +29,16 @@
     # Pulled in by EasyEffects, not by graphical-session.target: that caused an ordering cycle.
     Install.WantedBy = [ "easyeffects.service" ];
   };
+
+  # Discord's Go Live audio (Vesktop, venmic) must skip virtual PipeWire nodes. Otherwise the
+  # processed mic (easyeffects_source) goes into the stream and listeners hear the mic twice (task_049).
+  # Vesktop keeps its other settings in settings.json, so only audio.ignoreVirtual is set here.
+  # Skipped when the file does not exist yet: Vesktop creates it on its first start, the next switch sets the key.
+  home.activation.vesktopIgnoreVirtual = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    vesktopSettings="$HOME/.config/vesktop/settings.json"
+    if [ -f "$vesktopSettings" ] && ! ${pkgs.jq}/bin/jq -e '.audio.ignoreVirtual == true' "$vesktopSettings" >/dev/null 2>&1; then
+      ${pkgs.jq}/bin/jq '.audio.ignoreVirtual = true' "$vesktopSettings" > "$vesktopSettings.tmp" \
+        && mv "$vesktopSettings.tmp" "$vesktopSettings"
+    fi
+  '';
 }
