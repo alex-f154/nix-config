@@ -27,6 +27,18 @@
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;                        # dedupe the store
   };
+  nix.gc = {
+    automatic = true;                                  # free disk space on a schedule
+    dates = "weekly";                                  # how often the cleanup runs
+    options = "--delete-older-than 14d";               # drop store paths and generations older than 14 days
+  };
+
+  # cap the systemd journal so logs cannot fill the root disk
+  services.journald.settings.Journal.SystemMaxUse = "500M";  # total size of /var/log/journal
+
+  # cap crash dumps kept by systemd-coredump
+  systemd.coredump.settings.Coredump.MaxUse = "500M";        # total size of /var/lib/systemd/coredump
+
   nixpkgs.config.allowUnfree = true;                   # NVIDIA, Steam, Spotify, ...
 
   # sudo: ask for the password once after boot, then keep it until the next restart (like Bitwarden).

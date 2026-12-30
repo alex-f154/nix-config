@@ -22,9 +22,17 @@
     # hardware quirks for laptops (ThinkPad E15 later)
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
+    # newer Claude Code than the stable release; only claude-code is taken from it (modules/home/apps.nix)
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     # file manager Luciole (Noctalia project, not in nixpkgs); replaces Dolphin.
     # Own nixpkgs on purpose: its package pins gdk-pixbuf and glycin for unstable
     luciole.url = "github:noctalia-dev/luciole";
+
+    # Prism (Claude sessions in the browser, runs on zenith) from the local repo, only commits on v2 count.
+    # Used by nebula only (hosts/nebula); updating this input or `just check` needs the repo at this path.
+    prism.url = "git+file:///home/lexo/projects/prism?ref=v2";
+    prism.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = { self, nixpkgs, ... }@inputs:

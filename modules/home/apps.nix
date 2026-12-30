@@ -1,6 +1,18 @@
 # Programs from the Windows inventory (GUI first)
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, ... }:
 let
+  # Claude Code from nixpkgs-unstable: the stable release is behind the npm version (flake.nix)
+  # allowUnfree only for this package (Claude Code is unfree); the rest of the unstable set is not used
+  # The version comes from pkgs/claude-code-manifest.json (official release manifest: version and checksums),
+  # because nixpkgs-unstable lags behind the releases. Update:
+  #   curl -fsSL https://downloads.claude.ai/claude-code-releases/$(curl -fsSL https://downloads.claude.ai/claude-code-releases/latest)/manifest.zst.json -o pkgs/claude-code-manifest.json
+  claudeCode = (import inputs.nixpkgs-unstable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfreePredicate = p: lib.getName p == "claude-code";
+  }).claude-code.override {
+    # release manifest of the pinned version; replaces the one shipped in nixpkgs
+    manifest = lib.importJSON ../../pkgs/claude-code-manifest.json;
+  };
   # file types that opened with VLC / micro before Home Manager took over ~/.config/mimeapps.list (text now opens in Kate)
   # audio also goes to Dragon Player; VLC was removed
   audioTypes = [
@@ -64,7 +76,7 @@ in
     # remote desktop client (connects to Sunshine on other machines)
     moonlight-qt
     # AI coding agent (rice and edit this repo with Claude)
-    claude-code
+    claudeCode
     # Claude Desktop app (chat, Cowork, Claude Code GUI); own package from the official .deb
     (callPackage ../../pkgs/claude-desktop.nix { })
   ];

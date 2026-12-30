@@ -86,6 +86,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-unstable": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796541329,
@@ -101,11 +117,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797243615,
-        "narHash": "sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=",
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
         "type": "github"
       },
       "original": {
@@ -138,6 +154,27 @@
         "type": "github"
       }
     },
+    "prism": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798649079,
+        "narHash": "sha256-ritbkNDpggjY4yFgOnDjI6yaYyZEESRawysofX+E3dQ=",
+        "ref": "v2",
+        "rev": "2484d5e6a3cad082cc6a77f05c6ce722c8e2e94c",
+        "revCount": 62,
+        "type": "git",
+        "url": "file:///home/lexo/projects/prism"
+      },
+      "original": {
+        "ref": "v2",
+        "type": "git",
+        "url": "file:///home/lexo/projects/prism"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -145,7 +182,9 @@
         "nix-flatpak": "nix-flatpak",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "nixpkgs-unstable": "nixpkgs-unstable",
         "plasma-manager": "plasma-manager",
+        "prism": "prism",
         "sops-nix": "sops-nix"
       }
     },
