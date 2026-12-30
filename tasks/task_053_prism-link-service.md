@@ -20,8 +20,9 @@
 - 2026-12-30 [claude] Added input `prism` (pinned to `2484d5e`, uses our nixpkgs) and `services.prism-link` with both accounts. Files: `flake.nix`, `flake.lock` (only Prism added), `hosts/nebula/default.nix`
 - 2026-12-30 [claude] Found by testing with the unit's environment: started while logged in, the service did not find `claude`, because Plasma passes on `__ETC_PROFILE_DONE` and `__NIXOS_SET_ENVIRONMENT_DONE`. Fixed with `UnsetEnvironment`. File: `hosts/nebula/default.nix`
 - 2026-12-30 [claude] `just check` passes, the nebula build passes. Compared with the running system, the first build only added the Prism service and its packages. solar evaluates without the Prism repo. Not switched.
+- 2026-12-30 [claude] The `UnsetEnvironment` fix moved into the Prism module (Prism `5111012`, with a VM test) and was removed here. `just check` and the nebula build pass. Files: `flake.lock` (only Prism), `hosts/nebula/default.nix`
 
 ## Open follow-ups
 - [ ] Stop the link in the terminal (Ctrl+C), `just switch`, then `systemctl --user status prism-link`
 - [ ] `just check` and `just update` need `~/projects/prism`, so they fail on a PC without it (solar). `just switch` works there.
-- [ ] Move the `UnsetEnvironment` fix into the module in the Prism repo, then remove it here
+- [x] Move the `UnsetEnvironment` fix into the module in the Prism repo, then remove it here

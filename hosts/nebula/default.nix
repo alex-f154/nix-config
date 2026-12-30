@@ -21,9 +21,6 @@
     url = "https://zenith.tail637436.ts.net:8446";            # Prism on zenith, reachable over Tailscale only
     claudeHomes = "main=~/.claude,work=~/.claude-work";       # both Claude accounts; "main" must match the name on zenith
   };
-  # Plasma hands its "environment is already set" markers to user services. With them the service's login shell skips
-  # /etc/profile, keeps the minimal PATH and does not find `claude`, so sessions could not be continued from Prism.
-  systemd.user.services.prism-link.serviceConfig.UnsetEnvironment = "__ETC_PROFILE_DONE __NIXOS_SET_ENVIRONMENT_DONE";
 
   # Wake-on-LAN on the onboard Realtek NIC (r8169). Linux leaves WoL off by default,
   # Windows' Realtek driver turned it on, so WoL only worked after a Windows shutdown.

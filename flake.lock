@@ -161,11 +161,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798649079,
-        "narHash": "sha256-ritbkNDpggjY4yFgOnDjI6yaYyZEESRawysofX+E3dQ=",
+        "lastModified": 1798654501,
+        "narHash": "sha256-owGfhAEpEgBRgMCp/X533GsOuFCCU+sX1UYl9K+CW98=",
         "ref": "v2",
-        "rev": "2484d5e6a3cad082cc6a77f05c6ce722c8e2e94c",
-        "revCount": 62,
+        "rev": "5111012e47ced1c223bffb7fcbef2f2ed2da4d9b",
+        "revCount": 63,
         "type": "git",
         "url": "file:///home/lexo/projects/prism"
       },
