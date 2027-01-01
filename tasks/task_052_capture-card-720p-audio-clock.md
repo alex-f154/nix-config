@@ -1,6 +1,6 @@
 # task_052: Capture card with Switch and PS5: picture stripes and audio resyncs
 
-**Status:** in progress
+**Status:** done
 **Created:** 2026-12-28 | **Updated:** 2026-12-28 | **Owner:** claude
 **TODO item:** none
 

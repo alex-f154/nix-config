@@ -14,5 +14,8 @@
       nvidiaSettings = true;                       # GUI like the "NVIDIA Control Panel"
       package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
+    # Off: the NVIDIA VA-API driver hung on hardware-decoded video in Dragon Player (picture frozen, then crash, task_055).
+    # Video is decoded on the CPU instead. The GPU still does the rendering and Sunshine's encoding.
+    hardware.nvidia.videoAcceleration = false;
   };
 }

@@ -29,9 +29,9 @@
     # Own nixpkgs on purpose: its package pins gdk-pixbuf and glycin for unstable
     luciole.url = "github:noctalia-dev/luciole";
 
-    # Prism (Claude sessions in the browser, runs on zenith) from the local repo, only commits on v2 count.
+    # Prism (Claude sessions in the browser, runs on zenith) from the local repo, only commits on main count.
     # Used by nebula only (hosts/nebula); updating this input or `just check` needs the repo at this path.
-    prism.url = "git+file:///home/lexo/projects/prism?ref=v2";
+    prism.url = "git+file:///home/lexo/projects/prism?ref=main";
     prism.inputs.nixpkgs.follows = "nixpkgs";
   };
 

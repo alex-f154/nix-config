@@ -75,6 +75,8 @@ in
     qbittorrent
     # remote desktop client (connects to Sunshine on other machines)
     moonlight-qt
+    # RustDesk: remote desktop viewer and host (TeamViewer-like); nebula is reached over Tailscale (task_059)
+    rustdesk-flutter
     # AI coding agent (rice and edit this repo with Claude)
     claudeCode
     # Claude Desktop app (chat, Cowork, Claude Code GUI); own package from the official .deb
@@ -100,6 +102,9 @@ in
   };
   # the old hand-written mimeapps.list is a plain file; overwrite it without a backup (its content is the same as the old backup)
   xdg.configFile."mimeapps.list".force = true;
+
+  # Kate starts with an empty untitled document instead of the welcome page (task_054)
+  programs.plasma.configFile.katerc.General.showWelcomeViewForNewWindow = false;
 
   # second Claude Code account: own config dir, so its login stays separate
   # first start: run "claude-work" and use /login once

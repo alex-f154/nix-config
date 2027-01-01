@@ -183,8 +183,24 @@ Newest entries at the top. Each entry: date, what changed, files, follow-ups.
 
 - **2026-12-28**: Capture card start errors show as a desktop notification (critical, "Capture Card") instead of only a log line: card not found, virtual camera missing, card not readable (busy or lost on USB), picture window failed. The script also stops its background processes on every exit path. Ticket: `tasks/task_051_capture-card-error-notification.md` (in progress). Files: `modules/home/capture-card.nix`, `tasks/task_051_capture-card-error-notification.md`, `TODO.md`. `just check` passes; the Home Manager profile builds (shellcheck passes); the not-found path tested with the card unplugged (notification sent, no leftover processes). Follow-ups: `just switch`, test with the card working, test the copy-failed path with the card busy.
 
+- **2027-01-01**: Kate opens an empty untitled document at start instead of the welcome page (`showWelcomeViewForNewWindow = false`). Ticket: `tasks/task_054_kate-new-document-on-start.md`.
+  Files: `modules/home/apps.nix`, `TODO.md`. `just check` passes, `just boot` done (live after the next login). Follow-ups: reboot, check Kate's settings box is unticked.
+- **2027-01-01**: Dragon Player freeze and crash on video: the NVIDIA VA-API driver hung on hardware-decoded video (coredump backtrace in `nvidia_drv_video.so`). `hardware.nvidia.videoAcceleration = false`, video decodes on the CPU. Ticket: `tasks/task_055_dragon-video-freeze-nvidia-vaapi.md`.
+  Files: `modules/nixos/nvidia.nix`, `TODO.md`. `just check` passes, `just boot` done. Not tested yet. Follow-ups: reboot, play an MP4 and an MKV in Dragon.
+- **2027-01-01**: Sonora and Vesktop fixed spots moved below the second taskbar: y 32 / 976, 944 px high each (50/50 of the portrait monitor). Ticket: `tasks/task_056_sonora-vesktop-under-second-taskbar.md`.
+  Files: `hosts/nebula/default.nix`, `TODO.md`. `just check` passes, `just boot` done. Follow-ups: check the window positions after the next login; KZones portrait layouts may need the same offset.
+- **2027-01-01**: Kitty tab titles cut at 12 characters (`tab_title_max_length`). Ticket: `tasks/task_057_kitty-tab-title-length.md`.
+  Files: `modules/home/shell.nix`, `TODO.md`. `just check` passes, `just boot` done. Rename a tab with `ctrl+shift+alt+t`.
+- **2027-01-01**: Kitty remote control through a local socket (`allow_remote_control socket-only`, `listen_on unix:/tmp/kitty-{kitty_pid}`), so Claude and scripts can use `kitten @` to open tabs and splits. Ticket: `tasks/task_058_kitty-remote-control-for-claude.md`.
+  Files: `modules/home/shell.nix`, `TODO.md`. `just check` passes, `just boot` done. Follow-ups: new Kitty window, then `kitten @ ls`.
+- **2027-01-01**: RustDesk 1.5.0 (`rustdesk-flutter`) installed on all hosts; starts at login on nebula (`my.autostart.rustdesk`). Ticket: `tasks/task_059_rustdesk-remote-viewer.md`.
+  Files: `modules/home/apps.nix`, `modules/home/autostart.nix`, `hosts/nebula/default.nix`, `TODO.md`. `just check` passes, `just boot` done. Follow-ups: set the permanent password and direct IP access in RustDesk on nebula (by hand), then test from another tailnet device.
+- **2027-01-01**: Bigger SSD for NixOS: plan only, no disk changed. Ticket: `tasks/task_060_ssd-upgrade-plan.md` (blocked, waiting for the user's answers).
+  Files: `tasks/task_060_ssd-upgrade-plan.md`, `TODO.md`.
+
 ## Open questions
 
+- SSD upgrade: which new SSD (model, size), how it is connected, and may it boot from a USB stick for the clone? (`tasks/task_060_ssd-upgrade-plan.md`)
 - Which color scheme should replace the current one?
 - Which text editor with tabs is meant?
 - Which other servers get their own fastfetch logo?

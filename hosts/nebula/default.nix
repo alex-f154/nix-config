@@ -40,9 +40,14 @@
   # animated Nebula planet in every new Kitty terminal (other hosts get plain fastfetch)
   home-manager.users.lexo.my.nebulaFetch.enable = true;
 
+  # RustDesk runs at login, so nebula can be reached for remote access (task_059)
+  home-manager.users.lexo.my.autostart.rustdesk = true;
+
   home-manager.users.lexo.my.fixedWindows = {
-    Sonora = { wmclass = "(?i)sonora"; x = 0; y = 0;   width = 1080; height = 960; };   # top half of the portrait monitor (Sonora replaces Spotify)
-    Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 960; width = 1080; height = 960; };   # bottom half of the portrait monitor
+    # portrait monitor: 1920 px high, the second taskbar (plasma-layout.nix, height 32) takes the top 32 px,
+    # so the two halves are 944 px each: top one from y 32, bottom one from y 976 (task_056)
+    Sonora = { wmclass = "(?i)sonora"; x = 0; y = 32;  width = 1080; height = 944; };   # top half under the taskbar (Sonora replaces Spotify)
+    Vesktop = { wmclass = "(?i)vesktop"; x = 0; y = 976; width = 1080; height = 944; };   # bottom half, down to the bottom edge
     # Firefox: minimized on the main monitor (DP-3, top-left corner at 1080,339). Every Firefox window opens
     # there minimized, also new ones; no size, so the remembered size stays. Re-check the spot if the monitors move.
     Firefox = { wmclass = "(?i)firefox"; x = 1080; y = 339; minimized = true; };

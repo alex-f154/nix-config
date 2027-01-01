@@ -85,6 +85,10 @@
       background_opacity = "0.92";          # slight see-through
       window_padding_width = 8;             # inner padding of each window (px)
       scrollback_lines = 5000;              # lines of history per window (kitty default: 2000)
+      tab_title_max_length = 12;            # tab titles cut at 12 characters (task_057); rename a tab with ctrl+shift+alt+t
+      # remote control through a local socket only: Claude and scripts can open tabs and splits with "kitten @" (task_058)
+      allow_remote_control = "socket-only";
+      listen_on = "unix:/tmp/kitty-{kitty_pid}";   # kitty sets KITTY_LISTEN_ON in every window
       # desktop notice when a command that ran longer than 5 s finishes, only while the window is hidden
       notify_on_cmd_finish = "invisible 5.0 notify";
       confirm_os_window_close = 0;          # close without asking

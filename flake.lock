@@ -161,16 +161,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798654501,
-        "narHash": "sha256-owGfhAEpEgBRgMCp/X533GsOuFCCU+sX1UYl9K+CW98=",
-        "ref": "v2",
-        "rev": "5111012e47ced1c223bffb7fcbef2f2ed2da4d9b",
-        "revCount": 63,
+        "lastModified": 1798656776,
+        "narHash": "sha256-ZOBiEf3gpMEYdsRGLL/ngA7+ab+Sh9JBZlgZVgjhjqI=",
+        "ref": "main",
+        "rev": "4f80c7e5596225458a8bc040cd969080febd812a",
+        "revCount": 64,
         "type": "git",
         "url": "file:///home/lexo/projects/prism"
       },
       "original": {
-        "ref": "v2",
+        "ref": "main",
         "type": "git",
         "url": "file:///home/lexo/projects/prism"
       }

@@ -47,6 +47,11 @@ in
       default = true;
       description = "Start Trayscale (Tailscale GUI) in the tray at login.";
     };
+    rustdesk = lib.mkOption {
+      type = lib.types.bool;
+      default = false;   # only the PC that is remotely controlled needs it running (nebula, task_059)
+      description = "Start RustDesk at login, so this PC can be reached for remote access.";
+    };
   };
 
   config.xdg.configFile = lib.mkMerge [
@@ -55,5 +60,6 @@ in
     (lib.mkIf cfg.spotify (autostart "spotify" "Spotify" "${pkgs.spotify}/bin/spotify"))
     (lib.mkIf cfg.sonora (autostart "sonora" "Sonora" "${pkgs.flatpak}/bin/flatpak run io.github.nolight132.sonora"))   # Flatpak, so started via flatpak run
     (lib.mkIf cfg.trayscale (autostart "trayscale" "Trayscale" "${pkgs.trayscale}/bin/trayscale --hide-window"))
+    (lib.mkIf cfg.rustdesk (autostart "rustdesk" "RustDesk" "${pkgs.rustdesk-flutter}/bin/rustdesk"))
   ];
 }
