@@ -10,6 +10,7 @@
       services.printing.enable = true;              # CUPS
       services.avahi = { enable = true; nssmdns4 = true; };  # find network printers
       services.flatpak.enable = true;               # fallback for apps not in nixpkgs
+      services.gvfs.enable = true;                  # lets file managers open smb:// network folders
 
       # RDP server (KDE krdp), e.g. for the Windows Remote Desktop client at work.
       # OFF for now: krdpserver needs a TLS certificate and key, none is configured yet (tasks/task_007).
