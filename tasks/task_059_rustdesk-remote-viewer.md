@@ -1,7 +1,7 @@
 # task_059: RustDesk as remote viewer (nebula over Tailscale)
 
 **Status:** in progress
-**Created:** 2027-01-01 | **Updated:** 2027-01-01 | **Owner:** both
+**Created:** 2027-01-01 | **Updated:** 2027-01-02 | **Owner:** both
 **TODO item:** none
 
 ## Current state
@@ -28,8 +28,9 @@
 ## Progress
 - 2027-01-01 [claude] Ticket created. Work started: package and login start.
 - 2027-01-01 [claude] `rustdesk-flutter` 1.5.0 in `apps.nix` (all hosts). Login start `my.autostart.rustdesk` (off by default) and `hosts/nebula` turns it on. `just check` passes, `just boot` done. Files: `modules/home/apps.nix`, `modules/home/autostart.nix`, `hosts/nebula/default.nix`, `tasks/task_059_rustdesk-remote-viewer.md`, `TODO.md`
+- 2027-01-02 [claude] RustDesk runs on nebula after the reboot; direct IP access is still off. Correction: in 1.5.0 the switch "Enable direct IP access" is under Settings > Security, not Network. Files: `tasks/task_059_rustdesk-remote-viewer.md`
 
 ## Open follow-ups
-- [ ] `just boot`, reboot. In RustDesk on nebula: set a permanent password (Settings > Security), turn on direct IP access (Settings > Network).
+- [ ] `just boot`, reboot. In RustDesk on nebula: set a permanent password (Settings > Security), turn on direct IP access (Settings > Security).
 - [ ] From another device on the tailnet: connect to nebula's Tailscale IP with the permanent password. Check mouse, keyboard and picture.
 - [ ] Check after a login that the screen share is allowed without a new prompt each time.

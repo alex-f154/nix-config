@@ -104,7 +104,7 @@ in
   xdg.configFile."mimeapps.list".force = true;
 
   # Kate starts with an empty untitled document instead of the welcome page (task_054)
-  programs.plasma.configFile.katerc.General.showWelcomeViewForNewWindow = false;
+  programs.plasma.configFile.katerc.General."Show welcome view for new window" = false;   # key as in Kate's source, not the checkbox name
 
   # second Claude Code account: own config dir, so its login stays separate
   # first start: run "claude-work" and use /login once

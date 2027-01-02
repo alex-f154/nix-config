@@ -1,7 +1,7 @@
 # task_056: Sonora and Vesktop sit under the second taskbar
 
-**Status:** in progress
-**Created:** 2027-01-01 | **Updated:** 2027-01-01 | **Owner:** both
+**Status:** done
+**Created:** 2027-01-01 | **Updated:** 2027-01-02 | **Owner:** both
 **TODO item:** none
 
 ## Current state
@@ -22,7 +22,8 @@
 ## Progress
 - 2027-01-01 [claude] Ticket created. Work started: fixed spots moved below the 32 px bar.
 - 2027-01-01 [claude] Sonora `y 32, height 944`, Vesktop `y 976, height 944` (`my.fixedWindows`, checked with `nix eval`). `just check` passes, `just boot` done; the window rules apply at the next login. Files: `hosts/nebula/default.nix`, `tasks/task_056_sonora-vesktop-under-second-taskbar.md`, `TODO.md`
+- 2027-01-02 [user] After the reboot: both windows sit perfectly under the bar. Files: `tasks/task_056_sonora-vesktop-under-second-taskbar.md`, `TODO.md`
 
 ## Open follow-ups
-- [ ] `just boot`, then after login check Sonora and Vesktop: top edge right under the bar, bottom edge on the bottom of the screen, 50/50.
+- [x] `just boot`, then after login check Sonora and Vesktop: top edge right under the bar, bottom edge on the bottom of the screen, 50/50.
 - [ ] Check the KZones portrait layouts (5-7) on the portrait monitor. If a zone starts under the bar, use the same 32 px offset.

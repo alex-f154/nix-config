@@ -1,7 +1,7 @@
 # task_055: Dragon Player freezes and crashes on video (NVIDIA VA-API)
 
-**Status:** in progress
-**Created:** 2027-01-01 | **Updated:** 2027-01-01 | **Owner:** both
+**Status:** done
+**Created:** 2027-01-01 | **Updated:** 2027-01-02 | **Owner:** both
 **TODO item:** none
 
 ## Current state
@@ -27,8 +27,9 @@
 ## Progress
 - 2027-01-01 [claude] Ticket created. Journal, `coredumpctl` and the backtrace read. Work started on option A.
 - 2027-01-01 [claude] `hardware.nvidia.videoAcceleration = false` in `modules/nixos/nvidia.nix`. `nix eval` on nebula: the VA-API driver is gone from `hardware.graphics.extraPackages`. `just check` passes, `just boot` done. Not tested yet: needs a reboot and a video. Files: `modules/nixos/nvidia.nix`, `tasks/task_055_dragon-video-freeze-nvidia-vaapi.md`, `TODO.md`
+- 2027-01-02 [user] After the reboot: Dragon plays without freezing so far, Firefox and Discord video play. Done for now. (No sound in Discord video is a separate, older problem: task_062.) Files: `tasks/task_055_dragon-video-freeze-nvidia-vaapi.md`, `TODO.md`
 
 ## Open follow-ups
-- [ ] `just boot`, reboot, play one MP4 and one MKV in Dragon (play, seek, close). Must not freeze.
-- [ ] Check Firefox and Discord video still play (software decoding now).
+- [x] `just boot`, reboot, play one MP4 and one MKV in Dragon (play, seek, close). Must not freeze.
+- [x] Check Firefox and Discord video still play (software decoding now).
 - [ ] KWin `Failed to allocate a graphics buffer for a swapchain` still appears: separate cause, see task_016. Check after the reboot with `journalctl -b -g swapchain`.

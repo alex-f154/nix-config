@@ -1,7 +1,7 @@
 # task_057: Short Kitty tab titles
 
-**Status:** in progress
-**Created:** 2027-01-01 | **Updated:** 2027-01-01 | **Owner:** both
+**Status:** done
+**Created:** 2027-01-01 | **Updated:** 2027-01-02 | **Owner:** both
 **TODO item:** none
 
 ## Current state
@@ -24,8 +24,9 @@
 ## Progress
 - 2027-01-01 [claude] Ticket created. Work started: `tab_title_max_length` in `modules/home/shell.nix`.
 - 2027-01-01 [claude] `tab_title_max_length = 12` in `kitty.conf` (checked with `nix eval`). `just check` passes, `just boot` done; the next Kitty window uses it. Files: `modules/home/shell.nix`, `tasks/task_057_kitty-tab-title-length.md`, `TODO.md`
+- 2027-01-02 [user] Works: titles are cut at 12 characters. Files: `tasks/task_057_kitty-tab-title-length.md`, `TODO.md`
 
 ## Open follow-ups
-- [ ] `just boot` (or `just switch` and a new Kitty window), check the tab titles are cut at 12 characters.
+- [x] `just boot` (or `just switch` and a new Kitty window), check the tab titles are cut at 12 characters.
 - [ ] Rename a tab with `ctrl+shift+alt+t`, check the new name shows and stays.
 - [ ] Decide the length (12 now).

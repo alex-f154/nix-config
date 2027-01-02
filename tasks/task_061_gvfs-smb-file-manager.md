@@ -22,4 +22,4 @@ Enable `services.gvfs` on all hosts so file managers (Dolphin) can open `smb://`
 ## Open follow-ups
 - [x] `just check` passes
 - [x] `just switch` on nebula
-- [ ] Open an `smb://` folder in Dolphin and check it works (user)
+- [x] Open an `smb://` folder in Dolphin and check it works (user: works, also in Luciole, 2027-01-02)
